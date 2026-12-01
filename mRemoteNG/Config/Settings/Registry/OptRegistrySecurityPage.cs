@@ -144,9 +144,10 @@ namespace mRemoteNG.Config.Settings.Registry
 
         private void ApplyCaptureProtectionMode()
         {
+            // IsValid compares case-insensitively, so parse the same way.
             if (CaptureProtectionMode.IsValid)
             {
-                Tools.CaptureProtectionMode mode = (Tools.CaptureProtectionMode)System.Enum.Parse(typeof(Tools.CaptureProtectionMode), CaptureProtectionMode.Value);
+                Tools.CaptureProtectionMode mode = System.Enum.Parse<Tools.CaptureProtectionMode>(CaptureProtectionMode.Value, ignoreCase: true);
                 Properties.OptionsSecurityPage.Default.CaptureProtectionMode = mode;
             }
         }

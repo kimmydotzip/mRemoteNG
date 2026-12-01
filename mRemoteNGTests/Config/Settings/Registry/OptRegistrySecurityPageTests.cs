@@ -2,6 +2,7 @@ using System.Runtime.Versioning;
 using System.Threading;
 using Microsoft.Win32;
 using mRemoteNG.Config.Settings.Registry;
+using mRemoteNG.Tools;
 using mRemoteNG.Tools.WindowsRegistry;
 using NUnit.Framework;
 
@@ -110,5 +111,82 @@ public class OptRegistrySecurityPageTests
         // No registry value was written for this test's subkey — the existing user setting (whatever
         // the user picked in Options > Security) must be left untouched.
         Assert.That(mRemoteNG.Properties.OptionsSecurityPage.Default.UseDpapiProtection, Is.True);
+    }
+
+    [Test]
+    public void CaptureProtectionMode_NotSetInRegistry_IsSetReturnsFalse()
+    {
+        var page = new OptRegistrySecurityPage(TestHive, TestSubKey);
+
+        Assert.That(page.CaptureProtectionMode.IsSet, Is.False);
+    }
+
+    [TestCase("Off", CaptureProtectionMode.Off)]
+    [TestCase("Black", CaptureProtectionMode.Black)]
+    [TestCase("Hidden", CaptureProtectionMode.Hidden)]
+    [TestCase("black", CaptureProtectionMode.Black)]
+    public void CaptureProtectionMode_ValidValueInRegistry_OverridesUserSetting(string registryValue, CaptureProtectionMode expected)
+    {
+        CaptureProtectionMode original = mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionMode;
+        try
+        {
+            mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionMode =
+                expected == CaptureProtectionMode.Off ? CaptureProtectionMode.Black : CaptureProtectionMode.Off;
+
+            WinRegistryEntry<string>.New(TestHive, TestSubKey, "CaptureProtectionMode", registryValue).Write();
+            var page = new OptRegistrySecurityPage(TestHive, TestSubKey);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(page.CaptureProtectionMode.IsValid, Is.True);
+                Assert.That(mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionMode, Is.EqualTo(expected));
+            });
+        }
+        finally
+        {
+            mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionMode = original;
+        }
+    }
+
+    [Test]
+    public void CaptureProtectionMode_InvalidValueInRegistry_DoesNotOverrideUserSetting()
+    {
+        CaptureProtectionMode original = mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionMode;
+        try
+        {
+            mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionMode = CaptureProtectionMode.Black;
+
+            WinRegistryEntry<string>.New(TestHive, TestSubKey, "CaptureProtectionMode", "Invisible").Write();
+            var page = new OptRegistrySecurityPage(TestHive, TestSubKey);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(page.CaptureProtectionMode.IsValid, Is.False);
+                Assert.That(mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionMode, Is.EqualTo(CaptureProtectionMode.Black));
+            });
+        }
+        finally
+        {
+            mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionMode = original;
+        }
+    }
+
+    [Test]
+    public void CaptureProtectionFailClosed_SetTrueInRegistry_OverridesUserSetting()
+    {
+        bool original = mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionFailClosed;
+        try
+        {
+            mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionFailClosed = false;
+
+            WinRegistryEntry<bool>.New(TestHive, TestSubKey, "CaptureProtectionFailClosed", true).Write();
+            _ = new OptRegistrySecurityPage(TestHive, TestSubKey);
+
+            Assert.That(mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionFailClosed, Is.True);
+        }
+        finally
+        {
+            mRemoteNG.Properties.OptionsSecurityPage.Default.CaptureProtectionFailClosed = original;
+        }
     }
 }
