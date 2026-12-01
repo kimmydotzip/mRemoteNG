@@ -138,6 +138,38 @@ namespace mRemoteNG.App
         [DllImport("user32.dll", SetLastError = true)]
         internal static extern bool GetClientRect(IntPtr hWnd, out RECT lpRect);
 
+        /// <summary>
+        /// Sets how a top-level window owned by this process is shown in screen captures
+        /// (WDA_NONE, WDA_MONITOR or WDA_EXCLUDEFROMCAPTURE). Fails on child windows and on
+        /// windows of other processes.
+        /// </summary>
+        [DllImport("user32.dll", SetLastError = true)]
+        internal static extern bool SetWindowDisplayAffinity(IntPtr hWnd, uint dwAffinity);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        internal static extern bool GetWindowDisplayAffinity(IntPtr hWnd, out uint pdwAffinity);
+
+        internal delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        internal static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        internal static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+
+        [DllImport("user32.dll")]
+        internal static extern IntPtr GetAncestor(IntPtr hWnd, uint gaFlags);
+
+        internal delegate void WinEventDelegate(IntPtr hWinEventHook, uint eventType, IntPtr hwnd,
+                                                int idObject, int idChild, uint dwEventThread, uint dwmsEventTime);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        internal static extern IntPtr SetWinEventHook(uint eventMin, uint eventMax, IntPtr hmodWinEventProc,
+                                                      WinEventDelegate lpfnWinEventProc, uint idProcess, uint idThread, uint dwFlags);
+
+        [DllImport("user32.dll")]
+        internal static extern bool UnhookWinEvent(IntPtr hWinEventHook);
+
         [DllImport("kernel32", SetLastError = true)]
         internal static extern bool CloseHandle(IntPtr handle);
 
@@ -620,6 +652,21 @@ namespace mRemoteNG.App
         #region TCM
 
         internal const int TCM_ADJUSTRECT = 0x1328;
+
+        #endregion
+
+        #region SetWindowDisplayAffinity / SetWinEventHook / GetAncestor
+
+        internal const uint WDA_NONE = 0x00;
+        internal const uint WDA_MONITOR = 0x01;
+        internal const uint WDA_EXCLUDEFROMCAPTURE = 0x11;
+
+        internal const uint EVENT_OBJECT_CREATE = 0x8000;
+        internal const uint EVENT_OBJECT_SHOW = 0x8002;
+        internal const uint WINEVENT_OUTOFCONTEXT = 0x0000;
+        internal const int OBJID_WINDOW = 0;
+
+        internal const uint GA_ROOT = 2;
 
         #endregion
 
