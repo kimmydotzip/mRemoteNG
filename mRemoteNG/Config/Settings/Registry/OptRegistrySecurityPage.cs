@@ -43,6 +43,12 @@ namespace mRemoteNG.Config.Settings.Registry
         /// </summary>
         public WinRegistryEntry<string> CaptureProtectionMode { get; private set; }
 
+        /// <summary>
+        /// Specifies whether new connections are refused while capture protection is turned on but
+        /// can't be confirmed on the main window.
+        /// </summary>
+        public WinRegistryEntry<bool> CaptureProtectionFailClosed { get; private set; }
+
         public OptRegistrySecurityPage() : this(WindowsRegistryInfo.Hive, WindowsRegistryInfo.SecurityOptions)
         {
         }
@@ -64,6 +70,7 @@ namespace mRemoteNG.Config.Settings.Registry
             EncryptionBlockCipherMode = new WinRegistryEntry<string>(hive, subKey, nameof(EncryptionBlockCipherMode)).Read();
             EncryptionKeyDerivationIterations = new WinRegistryEntry<int>(hive, subKey, nameof(EncryptionKeyDerivationIterations)).Read();
             CaptureProtectionMode = new WinRegistryEntry<string>(hive, subKey, nameof(CaptureProtectionMode)).Read();
+            CaptureProtectionFailClosed = new WinRegistryEntry<bool>(hive, subKey, nameof(CaptureProtectionFailClosed)).Read();
 
             SetupValidation();
             Apply();
@@ -96,6 +103,7 @@ namespace mRemoteNG.Config.Settings.Registry
             ApplyEncryptionBlockCipherMode();
             ApplyEncryptionKeyDerivationIterations();
             ApplyCaptureProtectionMode();
+            ApplyCaptureProtectionFailClosed();
         }
 
         private void ApplyEncryptCompleteConnectionsFile()
@@ -141,6 +149,12 @@ namespace mRemoteNG.Config.Settings.Registry
                 Tools.CaptureProtectionMode mode = (Tools.CaptureProtectionMode)System.Enum.Parse(typeof(Tools.CaptureProtectionMode), CaptureProtectionMode.Value);
                 Properties.OptionsSecurityPage.Default.CaptureProtectionMode = mode;
             }
+        }
+
+        private void ApplyCaptureProtectionFailClosed()
+        {
+            if (CaptureProtectionFailClosed.IsSet)
+                Properties.OptionsSecurityPage.Default.CaptureProtectionFailClosed = CaptureProtectionFailClosed.Value;
         }
     }
 }

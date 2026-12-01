@@ -8546,5 +8546,23 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("CaptureProtectionTitleFailed", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Don't connect if capture protection can't be applied.
+        /// </summary>
+        internal static string CaptureProtectionFailClosed {
+            get {
+                return ResourceManager.GetString("CaptureProtectionFailClosed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} was not opened: capture protection is turned on but Windows doesn't confirm it on the mRemoteNG window. Turn off "Don't connect if capture protection can't be applied" in Options &gt; Security to connect anyway..
+        /// </summary>
+        internal static string CaptureProtectionConnectionBlocked {
+            get {
+                return ResourceManager.GetString("CaptureProtectionConnectionBlocked", resourceCulture);
+            }
+        }
     }
 }

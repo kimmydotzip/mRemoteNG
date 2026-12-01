@@ -54,6 +54,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             labelCaptureProtectionMode = new MrngLabel();
             comboBoxCaptureProtectionMode = new ComboBox();
             lblCaptureProtectionDescription = new System.Windows.Forms.Label();
+            chkCaptureProtectionFailClosed = new MrngCheckBox();
             groupAdvancedSecurityOptions.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numberBoxKdfIterations).BeginInit();
@@ -333,12 +334,15 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             tableLayoutCaptureProtection.Controls.Add(comboBoxCaptureProtectionMode, 1, 0);
             tableLayoutCaptureProtection.Controls.Add(lblCaptureProtectionDescription, 0, 1);
             tableLayoutCaptureProtection.SetColumnSpan(lblCaptureProtectionDescription, 2);
+            tableLayoutCaptureProtection.Controls.Add(chkCaptureProtectionFailClosed, 0, 2);
+            tableLayoutCaptureProtection.SetColumnSpan(chkCaptureProtectionFailClosed, 2);
             tableLayoutCaptureProtection.Dock = System.Windows.Forms.DockStyle.Top;
             tableLayoutCaptureProtection.Location = new System.Drawing.Point(4, 19);
             tableLayoutCaptureProtection.Margin = new System.Windows.Forms.Padding(4);
             tableLayoutCaptureProtection.Name = "tableLayoutCaptureProtection";
             tableLayoutCaptureProtection.Padding = new System.Windows.Forms.Padding(4);
-            tableLayoutCaptureProtection.RowCount = 2;
+            tableLayoutCaptureProtection.RowCount = 3;
+            tableLayoutCaptureProtection.RowStyles.Add(new System.Windows.Forms.RowStyle());
             tableLayoutCaptureProtection.RowStyles.Add(new System.Windows.Forms.RowStyle());
             tableLayoutCaptureProtection.RowStyles.Add(new System.Windows.Forms.RowStyle());
             tableLayoutCaptureProtection.Size = new System.Drawing.Size(602, 77);
@@ -377,6 +381,19 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             lblCaptureProtectionDescription.Size = new System.Drawing.Size(580, 30);
             lblCaptureProtectionDescription.TabIndex = 2;
             lblCaptureProtectionDescription.Text = "Prevents mRemoteNG windows from appearing in screenshots, screen recordings and screen sharing on this computer.";
+            //
+            // chkCaptureProtectionFailClosed
+            //
+            chkCaptureProtectionFailClosed._mice = MrngCheckBox.MouseState.OUT;
+            chkCaptureProtectionFailClosed.AutoSize = true;
+            chkCaptureProtectionFailClosed.Location = new System.Drawing.Point(8, 73);
+            chkCaptureProtectionFailClosed.Margin = new System.Windows.Forms.Padding(4);
+            chkCaptureProtectionFailClosed.Name = "chkCaptureProtectionFailClosed";
+            chkCaptureProtectionFailClosed.Padding = new System.Windows.Forms.Padding(4);
+            chkCaptureProtectionFailClosed.Size = new System.Drawing.Size(400, 25);
+            chkCaptureProtectionFailClosed.TabIndex = 3;
+            chkCaptureProtectionFailClosed.Text = "Don't connect if capture protection can't be applied";
+            chkCaptureProtectionFailClosed.UseVisualStyleBackColor = true;
             // 
             // SecurityPage
             // 
@@ -433,5 +450,6 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private Controls.MrngLabel labelCaptureProtectionMode;
         internal ComboBox comboBoxCaptureProtectionMode;
         private System.Windows.Forms.Label lblCaptureProtectionDescription;
+        internal MrngCheckBox chkCaptureProtectionFailClosed;
     }
 }

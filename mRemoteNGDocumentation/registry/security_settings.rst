@@ -99,6 +99,19 @@ security boundary.
   - ``Hidden``
 
 
+Capture Protection Fail Closed
+------------------------------
+Specifies whether new connections are refused while capture protection is turned on but Windows
+doesn't confirm it on the main window.
+
+- **Value Name:** ``CaptureProtectionFailClosed``
+- **Value Type:** ``REG_SZ``
+- **Values:**
+
+  - Enable: ``true``
+  - Disable: ``false``
+
+
 Registry Template
 =================
 
@@ -115,3 +128,4 @@ Registry Template
   "UseDpapiProtection"="false"
   "EncryptionKeyDerivationIterations"=dword:00009c40
   "CaptureProtectionMode"="Off"
+  "CaptureProtectionFailClosed"="false"

@@ -97,6 +97,18 @@ namespace mRemoteNG.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool CaptureProtectionFailClosed {
+            get {
+                return ((bool)(this["CaptureProtectionFailClosed"]));
+            }
+            set {
+                this["CaptureProtectionFailClosed"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool cbSecurityPageInOptionMenu {
             get {

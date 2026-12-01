@@ -7,6 +7,7 @@ using mRemoteNG.Connection.Protocol;
 using mRemoteNG.Container;
 using mRemoteNG.Messages;
 using mRemoteNG.Properties;
+using mRemoteNG.Tools;
 using mRemoteNG.UI.Forms;
 using mRemoteNG.UI.Panels;
 using mRemoteNG.UI.Tabs;
@@ -80,6 +81,13 @@ namespace mRemoteNG.Connection
         {
             if (connectionInfo == null)
                 return;
+
+            if (!CaptureProtectionService.AllowsNewConnections(() => FrmMain.Default.Handle))
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.WarningMsg,
+                    string.Format(Language.CaptureProtectionConnectionBlocked, connectionInfo.Name));
+                return;
+            }
 
             ConnectionTab openingTab = null;
             try

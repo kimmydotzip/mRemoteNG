@@ -61,6 +61,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             groupCaptureProtection.Text = Language.CaptureProtection;
             labelCaptureProtectionMode.Text = Language.CaptureProtectionModeLabel;
             lblCaptureProtectionDescription.Text = Language.CaptureProtectionDescription;
+            chkCaptureProtectionFailClosed.Text = Language.CaptureProtectionFailClosed;
             PopulateCaptureProtectionDropDown();
         }
 
@@ -73,6 +74,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 Enum.GetName(typeof(BlockCipherModes), Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode);
             numberBoxKdfIterations.Value = Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations;
             comboBoxCaptureProtectionMode.SelectedIndex = CaptureProtectionModeToIndex(Properties.OptionsSecurityPage.Default.CaptureProtectionMode);
+            chkCaptureProtectionFailClosed.Checked = Properties.OptionsSecurityPage.Default.CaptureProtectionFailClosed;
             UpdateCipherControlsEnabledState();
         }
 
@@ -84,6 +86,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode = (BlockCipherModes)comboBoxBlockCipher.SelectedItem;
             Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations = (int)numberBoxKdfIterations.Value;
             // Takes effect at once: CaptureProtectionService follows this setting.
+            Properties.OptionsSecurityPage.Default.CaptureProtectionFailClosed = chkCaptureProtectionFailClosed.Checked;
             Properties.OptionsSecurityPage.Default.CaptureProtectionMode = IndexToCaptureProtectionMode(comboBoxCaptureProtectionMode.SelectedIndex);
         }
 
@@ -143,6 +146,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             if (pageRegSettingsInstance.CaptureProtectionMode.IsSet)
                 DisableControl(comboBoxCaptureProtectionMode);
 
+            if (pageRegSettingsInstance.CaptureProtectionFailClosed.IsSet)
+                DisableControl(chkCaptureProtectionFailClosed);
+
             // Updates the visibility of the information label indicating whether registry settings are used.
             lblRegistrySettingsUsedInfo.Visible = ShowRegistrySettingsUsedInfo();
         }
@@ -154,7 +160,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 || pageRegSettingsInstance.EncryptionEngine.IsSet
                 || pageRegSettingsInstance.EncryptionBlockCipherMode.IsSet
                 || pageRegSettingsInstance.EncryptionKeyDerivationIterations.IsSet
-                || pageRegSettingsInstance.CaptureProtectionMode.IsSet;
+                || pageRegSettingsInstance.CaptureProtectionMode.IsSet
+                || pageRegSettingsInstance.CaptureProtectionFailClosed.IsSet;
         }
 
         public override void RevertSettings()

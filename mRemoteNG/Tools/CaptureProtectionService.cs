@@ -132,6 +132,25 @@ namespace mRemoteNG.Tools
         }
 
         /// <summary>
+        /// False when "Don't connect if capture protection can't be applied" is on, protection is asked for,
+        /// and Windows doesn't confirm it on the window <paramref name="getMainWindow"/> returns. That window
+        /// is only looked up when the answer depends on it.
+        /// </summary>
+        public static bool AllowsNewConnections(Func<IntPtr> getMainWindow)
+        {
+            bool failClosed = Properties.OptionsSecurityPage.Default.CaptureProtectionFailClosed;
+            if (!failClosed || RequestedMode == CaptureProtectionMode.Off)
+                return true;
+
+            return !ShouldBlockConnections(failClosed, RequestedMode, IsConfirmed(getMainWindow()));
+        }
+
+        internal static bool ShouldBlockConnections(bool failClosed, CaptureProtectionMode requested, bool confirmedOnMainWindow)
+        {
+            return failClosed && requested != CaptureProtectionMode.Off && !confirmedOnMainWindow;
+        }
+
+        /// <summary>
         /// <see cref="CaptureProtectionMode.Hidden"/> needs build 19041 or later; older builds would treat
         /// WDA_EXCLUDEFROMCAPTURE as WDA_MONITOR anyway, so fall back to <see cref="CaptureProtectionMode.Black"/>
         /// explicitly and say so, instead of leaving it to the OS.
