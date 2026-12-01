@@ -269,6 +269,8 @@ namespace mRemoteNG.UI.Forms
 
             _themeManager.ThemeChanged += ApplyTheme;
             ProgramRoot.UiCultureChanged += OnUiCultureChanged;
+            CaptureProtectionService.StateChanged += (_, _) => UpdateWindowTitle();
+            UpdateWindowTitle();
 
             _fpChainedWindowHandle = NativeMethods.SetClipboardViewer(Handle);
 
@@ -868,6 +870,16 @@ namespace mRemoteNG.UI.Forms
 
                 if (Properties.Settings.Default.TrackActiveConnectionInConnectionTree)
                     AppWindows.TreeForm.JumpToNode(SelectedConnection);
+            }
+
+            // Shows that capture protection is on, and says so when Windows doesn't confirm it on this
+            // window, so a silent failure doesn't look like protection.
+            if (CaptureProtectionService.IsActive && IsHandleCreated)
+            {
+                titleBuilder.Append(' ');
+                titleBuilder.Append(CaptureProtectionService.IsConfirmed(Handle)
+                    ? Language.CaptureProtectionTitleActive
+                    : Language.CaptureProtectionTitleFailed);
             }
 
             Text = titleBuilder.ToString();

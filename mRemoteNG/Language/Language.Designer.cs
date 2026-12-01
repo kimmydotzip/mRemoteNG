@@ -8528,5 +8528,23 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("CaptureProtectionDescription", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to [Capture Protected].
+        /// </summary>
+        internal static string CaptureProtectionTitleActive {
+            get {
+                return ResourceManager.GetString("CaptureProtectionTitleActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to [Capture Protection Failed].
+        /// </summary>
+        internal static string CaptureProtectionTitleFailed {
+            get {
+                return ResourceManager.GetString("CaptureProtectionTitleFailed", resourceCulture);
+            }
+        }
     }
 }

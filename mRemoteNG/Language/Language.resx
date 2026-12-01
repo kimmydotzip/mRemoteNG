@@ -3094,4 +3094,10 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="CaptureProtectionDescription" xml:space="preserve">
     <value>Prevents mRemoteNG windows from appearing in screenshots, screen recordings and screen sharing on this computer. Privacy feature, not a security boundary. Black out is recommended because it makes clear that protected content was present.</value>
   </data>
+  <data name="CaptureProtectionTitleActive" xml:space="preserve">
+    <value>[Capture Protected]</value>
+  </data>
+  <data name="CaptureProtectionTitleFailed" xml:space="preserve">
+    <value>[Capture Protection Failed]</value>
+  </data>
 </root>
