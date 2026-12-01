@@ -4,6 +4,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading;
 using mRemoteNG.App.Info;
+using mRemoteNG.Config.Settings.Registry;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using mRemoteNG.Properties;
@@ -99,6 +100,8 @@ namespace mRemoteNG.App.Update
         
         public async Task DownloadUpdateAsync(IProgress<int> progress)
         {
+            ThrowIfUpdatesDisabled();
+
             if (IsGetUpdateInfoRunning)
             {
                 _getUpdateInfoCancelToken?.Cancel();
@@ -213,8 +216,20 @@ namespace mRemoteNG.App.Update
             _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(GeneralAppInfo.UserAgent);
         }
 
+        /// <summary>
+        /// Capture protection fork: a last guard behind the disabled menu items and options, so no code path
+        /// can fetch or install an upstream build.
+        /// </summary>
+        private static void ThrowIfUpdatesDisabled()
+        {
+            if (!CommonRegistrySettings.AllowCheckForUpdates)
+                throw new InvalidOperationException("Update checks are disabled in this build of mRemoteNG.");
+        }
+
         public async Task GetUpdateInfoAsync()
         {
+            ThrowIfUpdatesDisabled();
+
             if (IsGetUpdateInfoRunning)
             {
                 _getUpdateInfoCancelToken?.Cancel();

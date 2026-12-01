@@ -89,9 +89,14 @@ namespace mRemoteNG.Config.Settings.Registry
 
             string updateSubkey = WindowsRegistryInfo.Update;
 
-            AllowCheckForUpdates = regValueUtility.GetBoolValue(hive, updateSubkey, nameof(AllowCheckForUpdates), true);
-            AllowCheckForUpdatesAutomatical = regValueUtility.GetBoolValue(hive, updateSubkey, nameof(AllowCheckForUpdatesAutomatical), AllowCheckForUpdates);
-            AllowCheckForUpdatesManual = regValueUtility.GetBoolValue(hive, updateSubkey, nameof(AllowCheckForUpdatesManual), AllowCheckForUpdates);
+            // Capture protection fork: update checks are always off, whatever the registry says, so this build
+            // can't replace itself with an upstream build that lacks capture protection. Upstream reads:
+            //   AllowCheckForUpdates = regValueUtility.GetBoolValue(hive, updateSubkey, nameof(AllowCheckForUpdates), true);
+            //   AllowCheckForUpdatesAutomatical = regValueUtility.GetBoolValue(hive, updateSubkey, nameof(AllowCheckForUpdatesAutomatical), AllowCheckForUpdates);
+            //   AllowCheckForUpdatesManual = regValueUtility.GetBoolValue(hive, updateSubkey, nameof(AllowCheckForUpdatesManual), AllowCheckForUpdates);
+            AllowCheckForUpdates = false;
+            AllowCheckForUpdatesAutomatical = false;
+            AllowCheckForUpdatesManual = false;
             
 
             #endregion
