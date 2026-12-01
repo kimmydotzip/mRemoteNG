@@ -13,7 +13,7 @@ using System.Resources;
 //Build nr: 3784
 
 // General Information
-[assembly: AssemblyTitle("mRemoteNG")]
+[assembly: AssemblyTitle("mRemoteNG (capture protection fork)")]
 [assembly: AssemblyDescription("Multi-Remote Next Generation Connection Manager")]
 [assembly: AssemblyConfiguration("x64")]
 [assembly: AssemblyCompany("Profi-KOM Ltd.")]
@@ -26,4 +26,4 @@ using System.Resources;
 [assembly: AssemblyVersion("1.78.2.3784")]
 [assembly: AssemblyFileVersion("1.78.2.3784")]
 [assembly: NeutralResourcesLanguageAttribute("en-US")]
-[assembly: AssemblyInformationalVersion("1.78.2 (Nightly Build 3784) x64")]
+[assembly: AssemblyInformationalVersion("1.78.2-cp (Nightly Build 3784) x64")]

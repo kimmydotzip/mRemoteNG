@@ -100,6 +100,16 @@ What it does **not** do:
 It uses `SetWindowDisplayAffinity` on mRemoteNG's own top-level windows, from inside the mRemoteNG process only. To catch new windows, it uses an
 out-of-context WinEvent hook limited to mRemoteNG's own process. Nothing is injected into or installed in any other process, and no drivers are used. Testing steps are in [docs/capture-protection-testing.md](docs/capture-protection-testing.md).
 
+#### About this fork
+
+This build differs from upstream mRemoteNG in two ways besides capture protection:
+
+* **Update checks are off.** It never checks for, downloads or installs updates, so it can't replace itself with an upstream
+  build that lacks capture protection. Update it by building or installing a newer version of this fork.
+* **It identifies itself as a fork.** The file description is "mRemoteNG (capture protection fork)" and the product version ends in
+  `-cp` (for example `1.78.2-cp (Nightly Build 3784) x64`), so EDR and allowlisting tools can tell it apart from upstream. The product
+  name is unchanged, so settings, logs and connection files stay in the usual folders.
+
 ## Build environment
 
 This project must be built on Windows using Visual Studio 2026 tooling and the .NET 11 SDK. Use the MSBuild.exe from the Visual Studio 2026 installation instead of the .NET Core `dotnet build` fallback; the Windows desktop project requires the Visual Studio build environment and COM/desktop targets.
