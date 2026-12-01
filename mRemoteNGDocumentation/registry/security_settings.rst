@@ -83,6 +83,22 @@ Specifies the number of iterations used in the encryption key derivation process
   - Maximum: ``50000``
 
 
+Capture Protection Mode
+-----------------------
+Specifies how mRemoteNG windows appear in screenshots, screen recordings and screen sharing on
+this computer. ``Black`` shows them as black rectangles; ``Hidden`` leaves them out of captures
+(Windows 10 version 2004 or later; older builds use ``Black``). This is a privacy feature, not a
+security boundary.
+
+- **Value Name:** ``CaptureProtectionMode``
+- **Value Type:** ``REG_SZ``
+- **Values:**
+
+  - ``Off``
+  - ``Black``
+  - ``Hidden``
+
+
 Registry Template
 =================
 
@@ -98,3 +114,4 @@ Registry Template
   "EncryptCompleteConnectionsFile"="false"
   "UseDpapiProtection"="false"
   "EncryptionKeyDerivationIterations"=dword:00009c40
+  "CaptureProtectionMode"="Off"

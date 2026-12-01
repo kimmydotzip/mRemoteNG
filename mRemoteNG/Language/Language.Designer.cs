@@ -8474,5 +8474,59 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("CaptureProtectionHookFailed", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Screen capture protection.
+        /// </summary>
+        internal static string CaptureProtection {
+            get {
+                return ResourceManager.GetString("CaptureProtection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to In screen captures.
+        /// </summary>
+        internal static string CaptureProtectionModeLabel {
+            get {
+                return ResourceManager.GetString("CaptureProtectionModeLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
+        internal static string CaptureProtectionOff {
+            get {
+                return ResourceManager.GetString("CaptureProtectionOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Black out in captures (recommended).
+        /// </summary>
+        internal static string CaptureProtectionBlack {
+            get {
+                return ResourceManager.GetString("CaptureProtectionBlack", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hide from captures.
+        /// </summary>
+        internal static string CaptureProtectionHidden {
+            get {
+                return ResourceManager.GetString("CaptureProtectionHidden", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Prevents mRemoteNG windows from appearing in screenshots, screen recordings and screen sharing on this computer. Privacy feature, not a security boundary. Black out is recommended because it makes clear that protected content was present..
+        /// </summary>
+        internal static string CaptureProtectionDescription {
+            get {
+                return ResourceManager.GetString("CaptureProtectionDescription", resourceCulture);
+            }
+        }
     }
 }

@@ -3076,4 +3076,22 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="CaptureProtectionHookFailed" xml:space="preserve">
     <value>Capture protection could not watch for new mRemoteNG windows (Win32 error {0}: {1}). Windows opened from now on may not be protected.</value>
   </data>
+  <data name="CaptureProtection" xml:space="preserve">
+    <value>Screen capture protection</value>
+  </data>
+  <data name="CaptureProtectionModeLabel" xml:space="preserve">
+    <value>In screen captures</value>
+  </data>
+  <data name="CaptureProtectionOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="CaptureProtectionBlack" xml:space="preserve">
+    <value>Black out in captures (recommended)</value>
+  </data>
+  <data name="CaptureProtectionHidden" xml:space="preserve">
+    <value>Hide from captures</value>
+  </data>
+  <data name="CaptureProtectionDescription" xml:space="preserve">
+    <value>Prevents mRemoteNG windows from appearing in screenshots, screen recordings and screen sharing on this computer. Privacy feature, not a security boundary. Black out is recommended because it makes clear that protected content was present.</value>
+  </data>
 </root>

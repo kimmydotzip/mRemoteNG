@@ -37,6 +37,12 @@ namespace mRemoteNG.Config.Settings.Registry
         /// </summary>
         public WinRegistryEntry<int> EncryptionKeyDerivationIterations { get; private set; }
 
+        /// <summary>
+        /// Specifies how mRemoteNG windows appear in screen captures on this computer:
+        /// Off, Black or Hidden (see <see cref="Tools.CaptureProtectionMode"/>).
+        /// </summary>
+        public WinRegistryEntry<string> CaptureProtectionMode { get; private set; }
+
         public OptRegistrySecurityPage() : this(WindowsRegistryInfo.Hive, WindowsRegistryInfo.SecurityOptions)
         {
         }
@@ -57,6 +63,7 @@ namespace mRemoteNG.Config.Settings.Registry
             EncryptionEngine = new WinRegistryEntry<string>(hive, subKey, nameof(EncryptionEngine)).Read();
             EncryptionBlockCipherMode = new WinRegistryEntry<string>(hive, subKey, nameof(EncryptionBlockCipherMode)).Read();
             EncryptionKeyDerivationIterations = new WinRegistryEntry<int>(hive, subKey, nameof(EncryptionKeyDerivationIterations)).Read();
+            CaptureProtectionMode = new WinRegistryEntry<string>(hive, subKey, nameof(CaptureProtectionMode)).Read();
 
             SetupValidation();
             Apply();
@@ -71,6 +78,7 @@ namespace mRemoteNG.Config.Settings.Registry
 
             EncryptionEngine.SetValidation<BlockCipherEngines>();
             EncryptionBlockCipherMode.SetValidation<BlockCipherModes>();
+            CaptureProtectionMode.SetValidation<Tools.CaptureProtectionMode>();
 
             int EncryptionKeyDerivIteraMin = (int)SecurityPage.numberBoxKdfIterations.Minimum;
             int EncryptionKeyDerivIteraMax = (int)SecurityPage.numberBoxKdfIterations.Maximum;
@@ -87,6 +95,7 @@ namespace mRemoteNG.Config.Settings.Registry
             ApplyEncryptionEngine();
             ApplyEncryptionBlockCipherMode();
             ApplyEncryptionKeyDerivationIterations();
+            ApplyCaptureProtectionMode();
         }
 
         private void ApplyEncryptCompleteConnectionsFile()
@@ -123,6 +132,15 @@ namespace mRemoteNG.Config.Settings.Registry
         {
             if (EncryptionKeyDerivationIterations.IsValid)
                 Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations = EncryptionKeyDerivationIterations.Value;
+        }
+
+        private void ApplyCaptureProtectionMode()
+        {
+            if (CaptureProtectionMode.IsValid)
+            {
+                Tools.CaptureProtectionMode mode = (Tools.CaptureProtectionMode)System.Enum.Parse(typeof(Tools.CaptureProtectionMode), CaptureProtectionMode.Value);
+                Properties.OptionsSecurityPage.Default.CaptureProtectionMode = mode;
+            }
         }
     }
 }

@@ -12,6 +12,7 @@ using mRemoteNG.Resources.Language;
 using System.Runtime.Versioning;
 using mRemoteNG.Config.Settings.Registry;
 using mRemoteNG.Security.SymmetricEncryption;
+using mRemoteNG.Tools;
 
 namespace mRemoteNG.UI.Forms.OptionsPages
 {
@@ -32,6 +33,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
             PopulateEncryptionEngineDropDown();
             PopulateBlockCipherDropDown();
+            PopulateCaptureProtectionDropDown();
             ApplyTheme();
             PageIcon = Resources.ImageConverter.GetImageAsIcon(Properties.Resources.Lock_16x);
         }
@@ -56,6 +58,10 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             btnPasswdGenerator.Text = Language.CopyToClipboard;
             lblPasswdGenDescription.Text = Language.PasswdGenDescription;
             lblRegistrySettingsUsedInfo.Text = Language.OptionsCompanyPolicyMessage;
+            groupCaptureProtection.Text = Language.CaptureProtection;
+            labelCaptureProtectionMode.Text = Language.CaptureProtectionModeLabel;
+            lblCaptureProtectionDescription.Text = Language.CaptureProtectionDescription;
+            PopulateCaptureProtectionDropDown();
         }
 
         public override void LoadSettings()
@@ -66,6 +72,7 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             comboBoxBlockCipher.Text =
                 Enum.GetName(typeof(BlockCipherModes), Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode);
             numberBoxKdfIterations.Value = Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations;
+            comboBoxCaptureProtectionMode.SelectedIndex = CaptureProtectionModeToIndex(Properties.OptionsSecurityPage.Default.CaptureProtectionMode);
             UpdateCipherControlsEnabledState();
         }
 
@@ -76,6 +83,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             Properties.OptionsSecurityPage.Default.EncryptionEngine = (BlockCipherEngines)comboBoxEncryptionEngine.SelectedItem;
             Properties.OptionsSecurityPage.Default.EncryptionBlockCipherMode = (BlockCipherModes)comboBoxBlockCipher.SelectedItem;
             Properties.OptionsSecurityPage.Default.EncryptionKeyDerivationIterations = (int)numberBoxKdfIterations.Value;
+            // Takes effect at once: CaptureProtectionService follows this setting.
+            Properties.OptionsSecurityPage.Default.CaptureProtectionMode = IndexToCaptureProtectionMode(comboBoxCaptureProtectionMode.SelectedIndex);
         }
 
         /// <summary>
@@ -131,6 +140,9 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             if (pageRegSettingsInstance.EncryptionKeyDerivationIterations.IsSet)
                 DisableControl(numberBoxKdfIterations);
 
+            if (pageRegSettingsInstance.CaptureProtectionMode.IsSet)
+                DisableControl(comboBoxCaptureProtectionMode);
+
             // Updates the visibility of the information label indicating whether registry settings are used.
             lblRegistrySettingsUsedInfo.Visible = ShowRegistrySettingsUsedInfo();
         }
@@ -141,7 +153,8 @@ namespace mRemoteNG.UI.Forms.OptionsPages
                 || pageRegSettingsInstance.UseDpapiProtection.IsSet
                 || pageRegSettingsInstance.EncryptionEngine.IsSet
                 || pageRegSettingsInstance.EncryptionBlockCipherMode.IsSet
-                || pageRegSettingsInstance.EncryptionKeyDerivationIterations.IsSet;
+                || pageRegSettingsInstance.EncryptionKeyDerivationIterations.IsSet
+                || pageRegSettingsInstance.CaptureProtectionMode.IsSet;
         }
 
         public override void RevertSettings()
@@ -156,6 +169,48 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private void PopulateBlockCipherDropDown()
         {
             comboBoxBlockCipher.DataSource = Enum.GetValues(typeof(BlockCipherModes));
+        }
+
+        /// <summary>
+        /// The items are in <see cref="CaptureProtectionMode"/> order (Off, Black, Hidden). On a language
+        /// change the texts are replaced in place, so the selection doesn't change and the page isn't
+        /// marked as changed.
+        /// </summary>
+        private void PopulateCaptureProtectionDropDown()
+        {
+            string[] texts = [Language.CaptureProtectionOff, Language.CaptureProtectionBlack, Language.CaptureProtectionHidden];
+            ComboBox.ObjectCollection items = comboBoxCaptureProtectionMode.Items;
+
+            if (items.Count != texts.Length)
+            {
+                items.Clear();
+                items.AddRange(texts);
+                comboBoxCaptureProtectionMode.SelectedIndex = 0;
+                return;
+            }
+
+            for (int i = 0; i < texts.Length; i++)
+                items[i] = texts[i];
+        }
+
+        private static int CaptureProtectionModeToIndex(CaptureProtectionMode mode)
+        {
+            return mode switch
+            {
+                CaptureProtectionMode.Black => 1,
+                CaptureProtectionMode.Hidden => 2,
+                _ => 0,
+            };
+        }
+
+        private static CaptureProtectionMode IndexToCaptureProtectionMode(int index)
+        {
+            return index switch
+            {
+                1 => CaptureProtectionMode.Black,
+                2 => CaptureProtectionMode.Hidden,
+                _ => CaptureProtectionMode.Off,
+            };
         }
 
         private void BtnTestSettings_Click(object sender, EventArgs e)

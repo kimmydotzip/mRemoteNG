@@ -49,12 +49,19 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             txtPasswdGenerator = new System.Windows.Forms.TextBox();
             btnPasswdGenerator = new System.Windows.Forms.Button();
             lblPasswdGenDescription = new System.Windows.Forms.Label();
+            groupCaptureProtection = new MrngGroupBox();
+            tableLayoutCaptureProtection = new System.Windows.Forms.TableLayoutPanel();
+            labelCaptureProtectionMode = new MrngLabel();
+            comboBoxCaptureProtectionMode = new ComboBox();
+            lblCaptureProtectionDescription = new System.Windows.Forms.Label();
             groupAdvancedSecurityOptions.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numberBoxKdfIterations).BeginInit();
             pnlOptions.SuspendLayout();
             groupPasswordGenerator.SuspendLayout();
             pnlPasswordTxtAndBtn.SuspendLayout();
+            groupCaptureProtection.SuspendLayout();
+            tableLayoutCaptureProtection.SuspendLayout();
             SuspendLayout();
             // 
             // chkEncryptCompleteFile
@@ -301,11 +308,82 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             lblPasswdGenDescription.TabIndex = 0;
             lblPasswdGenDescription.Text = "Generate an encrypted password suitable for registry settings.";
             // 
+            // groupCaptureProtection
+            // 
+            groupCaptureProtection.AutoSize = true;
+            groupCaptureProtection.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            groupCaptureProtection.Controls.Add(tableLayoutCaptureProtection);
+            groupCaptureProtection.Dock = System.Windows.Forms.DockStyle.Top;
+            groupCaptureProtection.Location = new System.Drawing.Point(0, 256);
+            groupCaptureProtection.Margin = new System.Windows.Forms.Padding(6);
+            groupCaptureProtection.Name = "groupCaptureProtection";
+            groupCaptureProtection.Padding = new System.Windows.Forms.Padding(4);
+            groupCaptureProtection.Size = new System.Drawing.Size(610, 100);
+            groupCaptureProtection.TabIndex = 5;
+            groupCaptureProtection.TabStop = false;
+            groupCaptureProtection.Text = "Screen capture protection";
+            // 
+            // tableLayoutCaptureProtection
+            // 
+            tableLayoutCaptureProtection.AutoSize = true;
+            tableLayoutCaptureProtection.ColumnCount = 2;
+            tableLayoutCaptureProtection.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            tableLayoutCaptureProtection.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            tableLayoutCaptureProtection.Controls.Add(labelCaptureProtectionMode, 0, 0);
+            tableLayoutCaptureProtection.Controls.Add(comboBoxCaptureProtectionMode, 1, 0);
+            tableLayoutCaptureProtection.Controls.Add(lblCaptureProtectionDescription, 0, 1);
+            tableLayoutCaptureProtection.SetColumnSpan(lblCaptureProtectionDescription, 2);
+            tableLayoutCaptureProtection.Dock = System.Windows.Forms.DockStyle.Top;
+            tableLayoutCaptureProtection.Location = new System.Drawing.Point(4, 19);
+            tableLayoutCaptureProtection.Margin = new System.Windows.Forms.Padding(4);
+            tableLayoutCaptureProtection.Name = "tableLayoutCaptureProtection";
+            tableLayoutCaptureProtection.Padding = new System.Windows.Forms.Padding(4);
+            tableLayoutCaptureProtection.RowCount = 2;
+            tableLayoutCaptureProtection.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            tableLayoutCaptureProtection.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            tableLayoutCaptureProtection.Size = new System.Drawing.Size(602, 77);
+            tableLayoutCaptureProtection.TabIndex = 0;
+            // 
+            // labelCaptureProtectionMode
+            // 
+            labelCaptureProtectionMode.AutoSize = true;
+            labelCaptureProtectionMode.Dock = System.Windows.Forms.DockStyle.Fill;
+            labelCaptureProtectionMode.Location = new System.Drawing.Point(8, 4);
+            labelCaptureProtectionMode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            labelCaptureProtectionMode.Name = "labelCaptureProtectionMode";
+            labelCaptureProtectionMode.Size = new System.Drawing.Size(181, 31);
+            labelCaptureProtectionMode.TabIndex = 0;
+            labelCaptureProtectionMode.Text = "In screen captures";
+            labelCaptureProtectionMode.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // comboBoxCaptureProtectionMode
+            // 
+            comboBoxCaptureProtectionMode.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxCaptureProtectionMode.FormattingEnabled = true;
+            comboBoxCaptureProtectionMode.IntegralHeight = false;
+            comboBoxCaptureProtectionMode.Location = new System.Drawing.Point(197, 8);
+            comboBoxCaptureProtectionMode.Margin = new System.Windows.Forms.Padding(4);
+            comboBoxCaptureProtectionMode.Name = "comboBoxCaptureProtectionMode";
+            comboBoxCaptureProtectionMode.Size = new System.Drawing.Size(260, 23);
+            comboBoxCaptureProtectionMode.TabIndex = 1;
+            // 
+            // lblCaptureProtectionDescription
+            // 
+            lblCaptureProtectionDescription.AutoSize = true;
+            lblCaptureProtectionDescription.Location = new System.Drawing.Point(7, 35);
+            lblCaptureProtectionDescription.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            lblCaptureProtectionDescription.MaximumSize = new System.Drawing.Size(580, 0);
+            lblCaptureProtectionDescription.Name = "lblCaptureProtectionDescription";
+            lblCaptureProtectionDescription.Size = new System.Drawing.Size(580, 30);
+            lblCaptureProtectionDescription.TabIndex = 2;
+            lblCaptureProtectionDescription.Text = "Prevents mRemoteNG windows from appearing in screenshots, screen recordings and screen sharing on this computer.";
+            // 
             // SecurityPage
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             Controls.Add(groupPasswordGenerator);
+            Controls.Add(groupCaptureProtection);
             Controls.Add(pnlOptions);
             Controls.Add(lblRegistrySettingsUsedInfo);
             Margin = new System.Windows.Forms.Padding(4);
@@ -322,7 +400,12 @@ namespace mRemoteNG.UI.Forms.OptionsPages
             groupPasswordGenerator.PerformLayout();
             pnlPasswordTxtAndBtn.ResumeLayout(false);
             pnlPasswordTxtAndBtn.PerformLayout();
+            tableLayoutCaptureProtection.ResumeLayout(false);
+            tableLayoutCaptureProtection.PerformLayout();
+            groupCaptureProtection.ResumeLayout(false);
+            groupCaptureProtection.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -345,5 +428,10 @@ namespace mRemoteNG.UI.Forms.OptionsPages
         private System.Windows.Forms.TextBox txtPasswdGenerator;
         private System.Windows.Forms.Button btnPasswdGenerator;
         private System.Windows.Forms.Label lblPasswdGenDescription;
+        private MrngGroupBox groupCaptureProtection;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutCaptureProtection;
+        private Controls.MrngLabel labelCaptureProtectionMode;
+        internal ComboBox comboBoxCaptureProtectionMode;
+        private System.Windows.Forms.Label lblCaptureProtectionDescription;
     }
 }
