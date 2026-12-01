@@ -76,6 +76,30 @@ The following protocols are supported:
 
 For a detailed feature list and general usage support, refer to the [Documentation](https://mremoteng.readthedocs.io/en/latest/).
 
+### Screen capture protection
+
+mRemoteNG can keep its own windows out of screenshots, screen recordings, screen sharing (Teams, Zoom, OBS),
+Windows Recall and remote-support or monitoring tools on the computer it runs on. Turn it on in
+**Tools > Options > Security > Screen capture protection**:
+
+* **Black out in captures (recommended):** mRemoteNG windows show as black rectangles, so it's clear that protected content was there.
+* **Hide from captures:** mRemoteNG windows are left out of captures. This needs Windows 10 version 2004 or later; older builds black out instead.
+
+The setting takes effect at once and covers the main window, floated panels, dialogs and RDP full screen. While it is on,
+the title bar shows `[Capture Protected]`, or `[Capture Protection Failed]` if Windows doesn't confirm it. You can also check
+**Don't connect if capture protection can't be applied**. Administrators can set both options by registry policy
+(`CaptureProtectionMode` and `CaptureProtectionFailClosed` under `HKLM\SOFTWARE\mRemoteNG\Security\Options`).
+
+What it does **not** do:
+
+* It is a privacy feature, not a security boundary. It works only while Windows' desktop composition (DWM) is running. Anyone with
+  administrator rights on the computer can defeat it, and it can't stop a camera or a hardware capture device.
+* It protects only mRemoteNG's own windows. Other programs, including PuTTY running outside an mRemoteNG window and external tools, are not covered.
+* It doesn't change keyboard input, the clipboard, drive or printer redirection, or anything else on the computer.
+
+It uses `SetWindowDisplayAffinity` on mRemoteNG's own top-level windows, from inside the mRemoteNG process only. To catch new windows, it uses an
+out-of-context WinEvent hook limited to mRemoteNG's own process. Nothing is injected into or installed in any other process, and no drivers are used. Testing steps are in [docs/capture-protection-testing.md](docs/capture-protection-testing.md).
+
 ## Build environment
 
 This project must be built on Windows using Visual Studio 2026 tooling and the .NET 11 SDK. Use the MSBuild.exe from the Visual Studio 2026 installation instead of the .NET Core `dotnet build` fallback; the Windows desktop project requires the Visual Studio build environment and COM/desktop targets.
