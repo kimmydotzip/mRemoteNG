@@ -61,6 +61,28 @@ namespace mRemoteNG.UI.Tabs
             Show(dockPanel, DockState.DockBottomAutoHide);
         }
 
+        internal bool IsMinimizedToBottomAutoHide()
+        {
+            return DockPanel != null &&
+                   !IsDisposed &&
+                   !Disposing &&
+                   DockState == DockState.DockBottomAutoHide;
+        }
+
+        /// <summary>
+        /// Puts a tab minimized with <see cref="MinimizeToBottomAutoHide"/> back among the document tabs and
+        /// selects it. The original DockAreas come back through <see cref="ConnectionTab_DockStateChanged"/>.
+        /// </summary>
+        internal void RestoreFromBottomAutoHide()
+        {
+            DockPanel dockPanel = DockPanel;
+            if (!IsMinimizedToBottomAutoHide() || dockPanel == null)
+                return;
+
+            Show(dockPanel, DockState.Document);
+            Activate();
+        }
+
         private void ConnectionTab_DockStateChanged(object? sender, EventArgs e)
         {
             if (_dockAreasBeforeMinimize == null || DockState != DockState.Document)

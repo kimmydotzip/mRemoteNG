@@ -16,6 +16,7 @@ namespace mRemoteNG.UI.Window
         private ToolStripMenuItem cmenTabRenameTab;
         private ToolStripMenuItem cmenTabDuplicateTab;
         private ToolStripMenuItem cmenTabMinimize;
+        private ToolStripMenuItem cmenTabRestore;
         private ToolStripMenuItem cmenTabDisconnect;
         private ToolStripMenuItem cmenTabLogOff;
         private ToolStripMenuItem cmenTabDisconnectOthers;
@@ -41,6 +42,7 @@ namespace mRemoteNG.UI.Window
             this.cmenTabDisconnect = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabLogOff = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabMinimize = new System.Windows.Forms.ToolStripMenuItem();
+            this.cmenTabRestore = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabDisconnectOthers = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabDisconnectOthersRight = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabRenameTab = new System.Windows.Forms.ToolStripMenuItem();
@@ -79,6 +81,7 @@ namespace mRemoteNG.UI.Window
             this.cmenTabDisconnect,
             this.cmenTabLogOff,
             this.cmenTabMinimize,
+            this.cmenTabRestore,
             this.cmenTabDisconnectOthers,
             this.cmenTabDisconnectOthersRight,
             this.cmenTabRenameTab,
@@ -124,7 +127,15 @@ namespace mRemoteNG.UI.Window
             this.cmenTabMinimize.Name = "cmenTabMinimize";
             this.cmenTabMinimize.Size = new System.Drawing.Size(230, 22);
             this.cmenTabMinimize.Text = "Minimize tab";
-            // 
+            //
+            // cmenTabRestore
+            //
+            this.cmenTabRestore.Image = global::mRemoteNG.Properties.Resources.GlyphUp_16x;
+            this.cmenTabRestore.Name = "cmenTabRestore";
+            this.cmenTabRestore.Size = new System.Drawing.Size(230, 22);
+            this.cmenTabRestore.Text = "Restore tab";
+            this.cmenTabRestore.Visible = false;
+            //
             // cmenTabDisconnectOthers
             // 
             this.cmenTabDisconnectOthers.Image = global::mRemoteNG.Properties.Resources.Remove_16x;

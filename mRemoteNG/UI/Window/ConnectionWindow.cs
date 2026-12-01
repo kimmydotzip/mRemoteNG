@@ -62,6 +62,11 @@ namespace mRemoteNG.UI.Window
 
         private InterfaceControl GetInterfaceControl()
         {
+            // A minimized tab that has slid out of the bottom strip is the active content but not the active
+            // document; without this the tab menu opened on it would act on whichever document is selected.
+            if (connDock.ActiveContent is ConnectionTab { DockState: DockState.DockBottomAutoHide } minimizedTab)
+                return InterfaceControl.FindInterfaceControl(minimizedTab);
+
             return InterfaceControl.FindInterfaceControl(connDock);
         }
 
@@ -98,6 +103,7 @@ namespace mRemoteNG.UI.Window
             cmenTabDisconnect.Click += (sender, args) => CloseTabMenu();
             cmenTabLogOff.Click += (sender, args) => SessionLogOff.Request(GetSelectedConnectionTab(), this);
             cmenTabMinimize.Click += (sender, args) => MinimizeTabMenu();
+            cmenTabRestore.Click += (sender, args) => RestoreTabMenu();
             cmenTabDisconnectOthers.Click += (sender, args) => CloseOtherTabs();
             cmenTabDisconnectOthersRight.Click += (sender, args) => CloseOtherTabsToTheRight();
             cmenTabPuttySettings.Click += (sender, args) => ShowPuttySettingsDialog();
@@ -333,6 +339,7 @@ namespace mRemoteNG.UI.Window
             cmenTabDisconnect.Text = Language.Disconnect;
             cmenTabLogOff.Text = Language.LogOff;
             cmenTabMinimize.Text = Language.MinimizeTab;
+            cmenTabRestore.Text = Language.RestoreTab;
             cmenTabDisconnectOthers.Text = Language.DisconnectOthers;
             cmenTabDisconnectOthersRight.Text = Language.DisconnectOthersRight;
             cmenTabPuttySettings.Text = Language.PuttySettings;
@@ -524,6 +531,11 @@ namespace mRemoteNG.UI.Window
         {
             try
             {
+                // A minimized tab offers Restore in place of Minimize.
+                bool minimized = GetSelectedConnectionTab()?.IsMinimizedToBottomAutoHide() == true;
+                cmenTabMinimize.Visible = !minimized;
+                cmenTabRestore.Visible = minimized;
+
                 InterfaceControl interfaceControl = GetInterfaceControl();
                 if (interfaceControl == null) return;
 
@@ -831,6 +843,21 @@ namespace mRemoteNG.UI.Window
             catch (Exception ex)
             {
                 Runtime.MessageCollector.AddExceptionMessage("MinimizeTabMenu (UI.Window.ConnectionWindow) failed", ex);
+            }
+        }
+
+        private void RestoreTabMenu()
+        {
+            ConnectionTab selectedTab = GetSelectedConnectionTab();
+            if (selectedTab == null) return;
+
+            try
+            {
+                selectedTab.RestoreFromBottomAutoHide();
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage("RestoreTabMenu (UI.Window.ConnectionWindow) failed", ex);
             }
         }
 

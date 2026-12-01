@@ -8564,5 +8564,14 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("CaptureProtectionConnectionBlocked", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Restore tab.
+        /// </summary>
+        internal static string RestoreTab {
+            get {
+                return ResourceManager.GetString("RestoreTab", resourceCulture);
+            }
+        }
     }
 }

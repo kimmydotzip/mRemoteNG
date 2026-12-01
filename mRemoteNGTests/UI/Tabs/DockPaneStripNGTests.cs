@@ -315,6 +315,57 @@ namespace mRemoteNGTests.UI.Tabs
         });
 
         [Test]
+        public void RestoreFromBottomAutoHide_PutsAMinimizedTabBackAmongTheDocuments() => RunWithMessagePump(() =>
+        {
+            using var hostForm = new Form
+            {
+                Width = 800,
+                Height = 600,
+                ShowInTaskbar = false,
+                StartPosition = FormStartPosition.Manual,
+                Location = new Point(-10000, -10000)
+            };
+
+            var dockPanel = new DockPanel
+            {
+                Dock = DockStyle.Fill,
+                DocumentStyle = DocumentStyle.DockingWindow,
+                Theme = new VS2015LightTheme()
+            };
+
+            dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+
+            hostForm.Controls.Add(dockPanel);
+            hostForm.Show();
+
+            var connectionTab = new ConnectionTab
+            {
+                Text = "Doc1",
+                TabText = "Doc1",
+                DockAreas = DockAreas.Document | DockAreas.Float
+            };
+
+            connectionTab.Show(dockPanel, DockState.Document);
+            Application.DoEvents();
+            Assert.That(connectionTab.IsMinimizedToBottomAutoHide(), Is.False, "A document tab is not minimized");
+
+            connectionTab.MinimizeToBottomAutoHide();
+            Application.DoEvents();
+            Assert.That(connectionTab.IsMinimizedToBottomAutoHide(), Is.True, "The tab should report that it is minimized");
+
+            connectionTab.RestoreFromBottomAutoHide();
+            Application.DoEvents();
+
+            Assert.That(connectionTab.DockState, Is.EqualTo(DockState.Document), "Restore should put the tab back among the documents");
+            Assert.That(connectionTab.IsMinimizedToBottomAutoHide(), Is.False, "The restored tab is no longer minimized");
+            Assert.That(connectionTab.DockAreas, Is.EqualTo(DockAreas.Document | DockAreas.Float), "Restore should bring back the original docking areas");
+            Assert.That(dockPanel.ActiveDocument, Is.SameAs(connectionTab), "The restored tab should be selected");
+
+            Assert.DoesNotThrow(() => connectionTab.RestoreFromBottomAutoHide(), "Restoring a tab that isn't minimized does nothing");
+            Assert.That(connectionTab.DockState, Is.EqualTo(DockState.Document));
+        });
+
+        [Test]
         public void ClosingAConnectionTabWhileMinimized_DoesNotThrow() => RunWithMessagePump(() =>
         {
             using var hostForm = new Form

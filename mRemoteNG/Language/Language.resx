@@ -3106,4 +3106,7 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="CaptureProtectionConnectionBlocked" xml:space="preserve">
     <value>{0} was not opened: capture protection is turned on but Windows doesn't confirm it on the mRemoteNG window. Turn off "Don't connect if capture protection can't be applied" in Options &gt; Security to connect anyway.</value>
   </data>
+  <data name="RestoreTab" xml:space="preserve">
+    <value>Restore tab</value>
+  </data>
 </root>

@@ -177,6 +177,17 @@ namespace mRemoteNG.UI.Tabs
             DrawTabStrip(g);
         }
 
+        /// <summary>Double-clicking a minimized connection tab in the strip puts it back among the documents.</summary>
+        protected override void OnMouseDoubleClick(MouseEventArgs e)
+        {
+            base.OnMouseDoubleClick(e);
+            if (e.Button != MouseButtons.Left)
+                return;
+
+            if (HitTest(e.Location) is ConnectionTab connectionTab)
+                connectionTab.RestoreFromBottomAutoHide();
+        }
+
         protected override void OnLayout(LayoutEventArgs levent)
         {
             CalculateTabs();
