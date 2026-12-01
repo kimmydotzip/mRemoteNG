@@ -267,6 +267,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
                     _rdpClient.OnFatalError -= RDPEvent_OnFatalError;
                     _rdpClient.OnDisconnected -= RDPEvent_OnDisconnected;
                     _rdpClient.OnIdleTimeoutNotification -= RDPEvent_OnIdleTimeoutNotification;
+                    _rdpClient.OnEnterFullScreenMode -= RDPEvent_OnEnterFullscreenMode;
                     _rdpClient.OnLeaveFullScreenMode -= RDPEvent_OnLeaveFullscreenMode;
                 }
 
@@ -1077,6 +1078,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 _rdpClient.OnFatalError += RDPEvent_OnFatalError;
                 _rdpClient.OnDisconnected += RDPEvent_OnDisconnected;
                 _rdpClient.OnIdleTimeoutNotification += RDPEvent_OnIdleTimeoutNotification;
+                _rdpClient.OnEnterFullScreenMode += RDPEvent_OnEnterFullscreenMode;
                 _rdpClient.OnLeaveFullScreenMode += RDPEvent_OnLeaveFullscreenMode;
             }
             catch (Exception ex)
@@ -1141,6 +1143,12 @@ namespace mRemoteNG.Connection.Protocol.RDP
         private void RDPEvent_OnLoginComplete()
         {
             loginComplete = true;
+        }
+
+        private void RDPEvent_OnEnterFullscreenMode()
+        {
+            // The RDP control creates its own top-level full-screen window.
+            CaptureProtectionService.ApplyToAllProcessWindows();
         }
 
         private void RDPEvent_OnLeaveFullscreenMode()

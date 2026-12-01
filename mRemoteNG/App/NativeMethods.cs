@@ -160,6 +160,9 @@ namespace mRemoteNG.App
         [DllImport("user32.dll")]
         internal static extern IntPtr GetAncestor(IntPtr hWnd, uint gaFlags);
 
+        [DllImport("user32.dll")]
+        internal static extern bool IsWindowVisible(IntPtr hWnd);
+
         internal delegate void WinEventDelegate(IntPtr hWinEventHook, uint eventType, IntPtr hwnd,
                                                 int idObject, int idChild, uint dwEventThread, uint dwmsEventTime);
 

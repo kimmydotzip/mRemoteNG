@@ -85,6 +85,18 @@ namespace mRemoteNG.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Off")]
+        public global::mRemoteNG.Tools.CaptureProtectionMode CaptureProtectionMode {
+            get {
+                return ((global::mRemoteNG.Tools.CaptureProtectionMode)(this["CaptureProtectionMode"]));
+            }
+            set {
+                this["CaptureProtectionMode"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool cbSecurityPageInOptionMenu {
             get {

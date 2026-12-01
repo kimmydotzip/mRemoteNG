@@ -145,6 +145,8 @@ namespace mRemoteNG.UI.Forms
         {
             _showFullPathInTitle = Properties.OptionsAppearancePage.Default.ShowCompleteConsPathInTitle;
             InitializeComponent();
+            // Before the window is shown, so it is never visible to captures unprotected.
+            CaptureProtectionService.Initialize();
 
             Screen targetScreen = (Screen.AllScreens.Length > 1) ? Screen.AllScreens[1] : Screen.AllScreens[0];
 
@@ -424,6 +426,7 @@ namespace mRemoteNG.UI.Forms
         {
             base.OnHandleCreated(e);
             _themeManager.ApplyThemeToTitleBar(this);
+            CaptureProtectionService.Apply(Handle);
         }
 
         //Theming support

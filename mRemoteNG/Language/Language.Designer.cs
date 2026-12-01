@@ -8447,5 +8447,32 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("LogOffFailed", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Capture protection could not be applied to a window ({0}). Win32 error {1}: {2}. This window may appear in screenshots, screen recordings and screen sharing..
+        /// </summary>
+        internal static string CaptureProtectionApplyFailed {
+            get {
+                return ResourceManager.GetString("CaptureProtectionApplyFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hiding windows from captures needs Windows 10 version 2004 (build 19041) or later, and this is build {0}. mRemoteNG windows are blacked out in captures instead..
+        /// </summary>
+        internal static string CaptureProtectionHiddenFallback {
+            get {
+                return ResourceManager.GetString("CaptureProtectionHiddenFallback", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Capture protection could not watch for new mRemoteNG windows (Win32 error {0}: {1}). Windows opened from now on may not be protected..
+        /// </summary>
+        internal static string CaptureProtectionHookFailed {
+            get {
+                return ResourceManager.GetString("CaptureProtectionHookFailed", resourceCulture);
+            }
+        }
     }
 }

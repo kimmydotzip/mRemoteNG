@@ -5,6 +5,7 @@ using System.Security.Permissions;
 using System.Windows.Forms;
 using WeifenLuo.WinFormsUI.Docking;
 using mRemoteNG.Themes;
+using mRemoteNG.Tools;
 
 namespace mRemoteNG.UI.Tabs
 {
@@ -39,6 +40,7 @@ namespace mRemoteNG.UI.Tabs
         {
             base.OnHandleCreated(e);
             ThemeManager.getInstance().ApplyThemeToTitleBar(this);
+            CaptureProtectionService.Apply(Handle);
         }
 
         [DllImport("User32.dll", CharSet = CharSet.Auto)]
