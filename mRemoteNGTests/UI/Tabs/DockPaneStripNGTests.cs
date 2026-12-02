@@ -315,6 +315,58 @@ namespace mRemoteNGTests.UI.Tabs
         });
 
         [Test]
+        public void SingleConnectionTabStrip_IsHiddenUnlessAlwaysShown() => RunWithMessagePump(() =>
+        {
+            bool originalSetting = mRemoteNG.Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs;
+            try
+            {
+                using var hostForm = new Form
+                {
+                    Width = 800,
+                    Height = 600,
+                    ShowInTaskbar = false,
+                    StartPosition = FormStartPosition.Manual,
+                    Location = new Point(-10000, -10000)
+                };
+
+                var dockPanel = new DockPanel
+                {
+                    Dock = DockStyle.Fill,
+                    DocumentStyle = DocumentStyle.DockingWindow,
+                    Theme = new VS2015LightTheme()
+                };
+
+                dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+
+                hostForm.Controls.Add(dockPanel);
+                hostForm.Show();
+
+                var first = new ConnectionTab { Text = "Doc1", TabText = "Doc1", DockAreas = DockAreas.Document | DockAreas.Float };
+                first.Show(dockPanel, DockState.Document);
+                Application.DoEvents();
+
+                DockPaneStripNG strip = FindDockPaneStripNG(dockPanel);
+                Assert.That(strip, Is.Not.Null, "Could not find DockPaneStripNG control");
+
+                mRemoteNG.Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs = false;
+                Assert.That(strip.IsSingleTabHidden(), Is.True, "A single connection tab's strip collapses by default");
+
+                mRemoteNG.Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs = true;
+                Assert.That(strip.IsSingleTabHidden(), Is.False, "\"Always show connection tabs\" keeps the strip");
+
+                mRemoteNG.Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs = false;
+                var second = new ConnectionTab { Text = "Doc2", TabText = "Doc2", DockAreas = DockAreas.Document | DockAreas.Float };
+                second.Show(dockPanel, DockState.Document);
+                Application.DoEvents();
+                Assert.That(strip.IsSingleTabHidden(), Is.False, "Two tabs always show the strip");
+            }
+            finally
+            {
+                mRemoteNG.Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs = originalSetting;
+            }
+        });
+
+        [Test]
         public void RestoreFromBottomAutoHide_PutsAMinimizedTabBackAmongTheDocuments() => RunWithMessagePump(() =>
         {
             using var hostForm = new Form

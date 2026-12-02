@@ -937,9 +937,30 @@ namespace mRemoteNG.UI.Forms
 			}
 #endif
 
+            RelayoutDocumentPanes();
+
             if (pnlDock.DocumentStyle == newDocumentStyle) return;
             pnlDock.DocumentStyle = newDocumentStyle;
             pnlDock.Size = new Size(1, 1);
+        }
+
+        /// <summary>
+        /// Lays out every pane again, in the main window and in each connection panel, so a tab strip shows or
+        /// collapses (see <see cref="DockPaneStripNG.IsSingleTabHidden"/>) as soon as the options change.
+        /// </summary>
+        private void RelayoutDocumentPanes()
+        {
+            foreach (DockPane pane in pnlDock.Panes)
+                pane.PerformLayout();
+
+            foreach (ConnectionWindow connectionWindow in pnlDock.Contents.OfType<ConnectionWindow>())
+            {
+                if (connectionWindow.IsDisposed)
+                    continue;
+
+                foreach (DockPane pane in connectionWindow.connDock.Panes)
+                    pane.PerformLayout();
+            }
         }
 
         public void SetDefaultLayout()

@@ -406,8 +406,27 @@ namespace mRemoteNG.UI.Tabs
             return height;
         }
 
+        /// <summary>
+        /// A document strip with a single tab takes no room unless the options say to always show it: connection
+        /// tabs follow "Always show connection tabs", panels (and other documents) "Always show panel tabs".
+        /// Collapsing the strip leaves every window where it is, unlike switching the DockPanel's DocumentStyle,
+        /// which re-parents the documents and with them any live RDP control.
+        /// </summary>
+        internal bool IsSingleTabHidden()
+        {
+            if (Tabs.Count != 1 || DockPane.IsAutoHide)
+                return false;
+
+            return Tabs[0].Content is ConnectionTab
+                ? !Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs
+                : !Properties.OptionsTabsPanelsPage.Default.AlwaysShowPanelTabs;
+        }
+
         private int MeasureHeight_Document()
         {
+            if (IsSingleTabHidden())
+                return 0;
+
             int height =
                 Math.Max(
                          DocumentTextFont.Height + DocumentTabGapTop +
