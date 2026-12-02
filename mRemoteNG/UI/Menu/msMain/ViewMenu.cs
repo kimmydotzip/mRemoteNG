@@ -7,6 +7,7 @@ using mRemoteNG.Resources.Language;
 using mRemoteNG.UI.Forms;
 using mRemoteNG.UI.Panels;
 using mRemoteNG.UI.Window;
+using WeifenLuo.WinFormsUI.Docking;
 
 namespace mRemoteNG.UI.Menu
 {
@@ -17,6 +18,8 @@ namespace mRemoteNG.UI.Menu
         private ToolStripMenuItem _mMenReconnectAll;
         private ToolStripSeparator _mMenViewSep1;
         public ToolStripMenuItem _mMenViewErrorsAndInfos;
+        private ToolStripMenuItem _mMenViewConnections;
+        private ToolStripMenuItem _mMenViewConfig;
         public ToolStripMenuItem _mMenViewFileMenu;
         private ToolStripMenuItem _mMenViewAddConnectionPanel;
         private ToolStripSeparator _mMenViewSep2;
@@ -49,6 +52,8 @@ namespace mRemoteNG.UI.Menu
             _mMenViewSep1 = new ToolStripSeparator();
             _mMenViewFileMenu = new ToolStripMenuItem();
             _mMenViewErrorsAndInfos = new ToolStripMenuItem();
+            _mMenViewConnections = new ToolStripMenuItem();
+            _mMenViewConfig = new ToolStripMenuItem();
             _mMenViewResetLayout = new ToolStripMenuItem();
             _mMenViewLockToolbars = new ToolStripMenuItem();
             _mMenViewSep2 = new ToolStripSeparator();
@@ -64,6 +69,8 @@ namespace mRemoteNG.UI.Menu
             DropDownItems.AddRange(new ToolStripItem[]
             {
                 _mMenViewFileMenu,
+                _mMenViewConnections,
+                _mMenViewConfig,
                 _mMenViewErrorsAndInfos,
                 _mMenViewQuickConnectToolbar,
                 _mMenViewExtAppsToolbar,
@@ -127,6 +134,20 @@ namespace mRemoteNG.UI.Menu
             _mMenViewErrorsAndInfos.Size = new System.Drawing.Size(228, 22);
             _mMenViewErrorsAndInfos.Text = Language.Notifications;
             _mMenViewErrorsAndInfos.Click += mMenViewErrorsAndInfos_Click;
+            //
+            // mMenViewConnections
+            //
+            _mMenViewConnections.Name = "mMenViewConnections";
+            _mMenViewConnections.Size = new System.Drawing.Size(228, 22);
+            _mMenViewConnections.Text = Language.Connections;
+            _mMenViewConnections.Click += (_, _) => TogglePanel(AppWindows.TreeForm);
+            //
+            // mMenViewConfig
+            //
+            _mMenViewConfig.Name = "mMenViewConfig";
+            _mMenViewConfig.Size = new System.Drawing.Size(228, 22);
+            _mMenViewConfig.Text = Language.Config;
+            _mMenViewConfig.Click += (_, _) => TogglePanel(AppWindows.ConfigForm);
             // 
             // mMenViewResetLayout
             // 
@@ -186,6 +207,8 @@ namespace mRemoteNG.UI.Menu
             _mMenViewAddConnectionPanel.Text = Language.AddConnectionPanel;
             _mMenViewConnectionPanels.Text = Language.ConnectionPanels;
             _mMenViewErrorsAndInfos.Text = Language.Notifications;
+            _mMenViewConnections.Text = Language.Connections;
+            _mMenViewConfig.Text = Language.Config;
             _mMenViewResetLayout.Text = Language.ResetLayout;
             _mMenViewLockToolbars.Text = Language.LockToolbars;
             _mMenViewQuickConnectToolbar.Text = Language.QuickConnectToolbar;
@@ -199,6 +222,8 @@ namespace mRemoteNG.UI.Menu
         internal void mMenView_DropDownOpening(object sender, EventArgs e)
         {
             _mMenViewErrorsAndInfos.Checked = !AppWindows.ErrorsForm.IsHidden;
+            _mMenViewConnections.Checked = IsPanelShown(AppWindows.TreeForm);
+            _mMenViewConfig.Checked = IsPanelShown(AppWindows.ConfigForm);
             _mMenViewLockToolbars.Checked = Settings.Default.LockToolbars;
 
             _mMenViewExtAppsToolbar.Checked = TsExternalTools.Visible;
@@ -234,6 +259,31 @@ namespace mRemoteNG.UI.Menu
             {
                 AppWindows.ErrorsForm.Hide();
                 _mMenViewErrorsAndInfos.Checked = false;
+            }
+        }
+
+        private static bool IsPanelShown(DockContent panel)
+        {
+            return panel is { IsDisposed: false, DockPanel: not null, IsHidden: false };
+        }
+
+        /// <summary>
+        /// Shows or hides the Connections or Config panel. Both hide (not close) on their X button, so this is
+        /// also how they come back.
+        /// </summary>
+        private void TogglePanel(DockContent panel)
+        {
+            if (panel == null || panel.IsDisposed)
+                return;
+
+            if (IsPanelShown(panel))
+            {
+                panel.Hide();
+            }
+            else
+            {
+                panel.Show(MainForm.pnlDock);
+                panel.Activate();
             }
         }
 
