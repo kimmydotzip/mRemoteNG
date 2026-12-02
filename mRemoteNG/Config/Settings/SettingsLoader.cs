@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 using WeifenLuo.WinFormsUI.Docking;
 using mRemoteNG.App;
@@ -150,9 +151,55 @@ namespace mRemoteNG.Config.Settings
         {
             ResetAllToolbarLocations();
             AddMainMenuPanel();
-            AddExternalAppsPanel();
-            AddQuickConnectPanel();
-            AddMultiSshPanel();
+            SetToolbarVisibility();
+            JoinToolbarsInSavedOrder();
+        }
+
+        /// <summary>
+        /// Puts the toolbars back where they were saved once the main window has its final size. Called when the
+        /// window is first shown: a window that starts maximized is still at its restored width during Load,
+        /// so a toolbar saved near the right edge doesn't fit there and wraps onto a row of its own.
+        /// </summary>
+        public void ReapplyToolbarLayout()
+        {
+            if (Properties.App.Default.ResetToolbars)
+                return;
+
+            try
+            {
+                LoadToolbarsFromSettings();
+            }
+            catch (Exception ex)
+            {
+                _messageCollector.AddExceptionMessage("Restoring the toolbar layout failed", ex);
+            }
+        }
+
+        private void SetToolbarVisibility()
+        {
+            _quickConnectToolStrip.Visible = Properties.Settings.Default.QuickyTBVisible;
+            _externalToolsToolStrip.Visible = Properties.Settings.Default.ExtAppsTBVisible;
+            _multiSshToolStrip.Visible = Properties.Settings.Default.MultiSshToolbarVisible;
+        }
+
+        /// <summary>
+        /// Joins each toolbar to its saved panel row by row, left to right. Joining in any other order lets a
+        /// toolbar land where a later one belongs and push it to another row or position.
+        /// </summary>
+        private void JoinToolbarsInSavedOrder()
+        {
+            (ToolStrip Toolbar, string Dock, Point Location)[] placements =
+            [
+                (_externalToolsToolStrip, Properties.Settings.Default.ExtAppsTBParentDock, Properties.Settings.Default.ExtAppsTBLocation),
+                (_quickConnectToolStrip, Properties.Settings.Default.QuickyTBParentDock, Properties.Settings.Default.QuickyTBLocation),
+                (_multiSshToolStrip, Properties.Settings.Default.MultiSshToolbarParentDock, Properties.Settings.Default.MultiSshToolbarLocation),
+            ];
+
+            foreach (var placement in placements.OrderBy(p => p.Location.Y).ThenBy(p => p.Location.X))
+            {
+                SetToolstripGripStyle(placement.Toolbar);
+                ToolStripPanelFromString(placement.Dock).Join(placement.Toolbar, placement.Location);
+            }
         }
 
         /// <summary>
@@ -174,30 +221,6 @@ namespace mRemoteNG.Config.Settings
             SetToolstripGripStyle(_mainMenu);
             ToolStripPanel toolStripPanel = ToolStripPanelFromString("top");
             toolStripPanel.Join(_mainMenu, new Point(3, 0));
-        }
-
-        private void AddQuickConnectPanel()
-        {
-            SetToolstripGripStyle(_quickConnectToolStrip);
-            _quickConnectToolStrip.Visible = Properties.Settings.Default.QuickyTBVisible;
-            ToolStripPanel toolStripPanel = ToolStripPanelFromString(Properties.Settings.Default.QuickyTBParentDock);
-            toolStripPanel.Join(_quickConnectToolStrip, Properties.Settings.Default.QuickyTBLocation);
-        }
-
-        private void AddExternalAppsPanel()
-        {
-            SetToolstripGripStyle(_externalToolsToolStrip);
-            _externalToolsToolStrip.Visible = Properties.Settings.Default.ExtAppsTBVisible;
-            ToolStripPanel toolStripPanel = ToolStripPanelFromString(Properties.Settings.Default.ExtAppsTBParentDock);
-            toolStripPanel.Join(_externalToolsToolStrip, Properties.Settings.Default.ExtAppsTBLocation);
-        }
-
-        private void AddMultiSshPanel()
-        {
-            SetToolstripGripStyle(_multiSshToolStrip);
-            _multiSshToolStrip.Visible = Properties.Settings.Default.MultiSshToolbarVisible;
-            ToolStripPanel toolStripPanel = ToolStripPanelFromString(Properties.Settings.Default.MultiSshToolbarParentDock);
-            toolStripPanel.Join(_multiSshToolStrip, Properties.Settings.Default.MultiSshToolbarLocation);
         }
 
         private void SetToolstripGripStyle(ToolStrip toolbar)

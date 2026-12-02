@@ -140,6 +140,7 @@ namespace mRemoteNG.UI.Forms
 
         //Added theming support
         private readonly ToolStripRenderer _toolStripProfessionalRenderer = new ToolStripProfessionalRenderer();
+        private SettingsLoader _settingsLoader;
 
         private FrmMain()
         {
@@ -240,8 +241,8 @@ namespace mRemoteNG.UI.Forms
         {
             MessageCollector messageCollector = Runtime.MessageCollector;
 
-            SettingsLoader settingsLoader = new(this, messageCollector, _quickConnectToolStrip, _externalToolsToolStrip, _multiSshToolStrip, msMain);
-            settingsLoader.LoadSettings();
+            _settingsLoader = new(this, messageCollector, _quickConnectToolStrip, _externalToolsToolStrip, _multiSshToolStrip, msMain);
+            _settingsLoader.LoadSettings();
             // A step of its own: LoadSettings stops at its first failure, and this must not depend on the rest.
             OptionPasswords.ProtectStoredPasswords(messageCollector);
 
@@ -474,6 +475,10 @@ namespace mRemoteNG.UI.Forms
 
         private async void FrmMain_Shown(object sender, EventArgs e)
         {
+            // Only now does a window that starts maximized have its full width for the toolbars.
+            if (WindowState == FormWindowState.Maximized)
+                _settingsLoader?.ReapplyToolbarLayout();
+
             // Bring the main window to the front before showing any startup dialogs.
             Activate();
             BringToFront();
