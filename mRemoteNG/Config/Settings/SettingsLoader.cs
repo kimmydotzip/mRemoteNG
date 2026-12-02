@@ -145,6 +145,8 @@ namespace mRemoteNG.Config.Settings
             _quickConnectToolStrip.Visible = true;
             ToolStripPanelFromString("bottom").Join(_externalToolsToolStrip, new Point(3, 0));
             _externalToolsToolStrip.Visible = false;
+            ToolStripPanelFromString("top").Join(MainForm._favoritesToolStrip, new Point(3, 50));
+            MainForm._favoritesToolStrip.Visible = true;
         }
 
         private void LoadToolbarsFromSettings()
@@ -180,6 +182,7 @@ namespace mRemoteNG.Config.Settings
             _quickConnectToolStrip.Visible = Properties.Settings.Default.QuickyTBVisible;
             _externalToolsToolStrip.Visible = Properties.Settings.Default.ExtAppsTBVisible;
             _multiSshToolStrip.Visible = Properties.Settings.Default.MultiSshToolbarVisible;
+            MainForm._favoritesToolStrip.Visible = Properties.Settings.Default.FavoritesTBVisible;
         }
 
         /// <summary>
@@ -193,6 +196,7 @@ namespace mRemoteNG.Config.Settings
                 (_externalToolsToolStrip, Properties.Settings.Default.ExtAppsTBParentDock, Properties.Settings.Default.ExtAppsTBLocation),
                 (_quickConnectToolStrip, Properties.Settings.Default.QuickyTBParentDock, Properties.Settings.Default.QuickyTBLocation),
                 (_multiSshToolStrip, Properties.Settings.Default.MultiSshToolbarParentDock, Properties.Settings.Default.MultiSshToolbarLocation),
+                (MainForm._favoritesToolStrip, Properties.Settings.Default.FavoritesTBParentDock, Properties.Settings.Default.FavoritesTBLocation),
             ];
 
             foreach (var placement in placements.OrderBy(p => p.Location.Y).ThenBy(p => p.Location.X))
@@ -214,6 +218,7 @@ namespace mRemoteNG.Config.Settings
             tempToolStrip.Join(_quickConnectToolStrip);
             tempToolStrip.Join(_externalToolsToolStrip);
             tempToolStrip.Join(_multiSshToolStrip);
+            tempToolStrip.Join(MainForm._favoritesToolStrip);
         }
 
         private void AddMainMenuPanel()

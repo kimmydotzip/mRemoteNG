@@ -3112,4 +3112,13 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="_Connection" xml:space="preserve">
     <value>&amp;Connection</value>
   </data>
+  <data name="FavoritesToolbar" xml:space="preserve">
+    <value>Favorites toolbar</value>
+  </data>
+  <data name="NoFavorites" xml:space="preserve">
+    <value>No favorites</value>
+  </data>
+  <data name="NoFavoritesHint" xml:space="preserve">
+    <value>Set Favorite to True on a connection to add it here</value>
+  </data>
 </root>

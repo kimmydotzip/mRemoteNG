@@ -47,6 +47,7 @@ namespace mRemoteNG.Config.Settings
                 SaveExternalAppsToolbarLocation(externalToolsToolStrip);
                 SaveQuickConnectToolbarLocation(quickConnectToolStrip);
                 SaveMultiSshToolbarLocation(multiSshToolStrip);
+                SaveFavoritesToolbarLocation(frmMain._favoritesToolStrip);
 
                 Properties.App.Default.Save();
                 Properties.AppUI.Default.Save();
@@ -105,6 +106,17 @@ namespace mRemoteNG.Config.Settings
             if (multiSshToolStrip.Parent != null)
             {
                 Properties.Settings.Default.MultiSshToolbarParentDock = multiSshToolStrip.Parent.Dock.ToString();
+            }
+        }
+
+        private static void SaveFavoritesToolbarLocation(FavoritesToolStrip favoritesToolStrip)
+        {
+            Properties.Settings.Default.FavoritesTBLocation = favoritesToolStrip.Location;
+            Properties.Settings.Default.FavoritesTBVisible = favoritesToolStrip.Visible;
+
+            if (favoritesToolStrip.Parent != null)
+            {
+                Properties.Settings.Default.FavoritesTBParentDock = favoritesToolStrip.Parent.Dock.ToString();
             }
         }
 

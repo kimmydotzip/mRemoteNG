@@ -1888,6 +1888,42 @@ namespace mRemoteNG.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("3, 50")]
+        public global::System.Drawing.Point FavoritesTBLocation {
+            get {
+                return ((global::System.Drawing.Point)(this["FavoritesTBLocation"]));
+            }
+            set {
+                this["FavoritesTBLocation"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Top")]
+        public string FavoritesTBParentDock {
+            get {
+                return ((string)(this["FavoritesTBParentDock"]));
+            }
+            set {
+                this["FavoritesTBParentDock"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool FavoritesTBVisible {
+            get {
+                return ((bool)(this["FavoritesTBVisible"]));
+            }
+            set {
+                this["FavoritesTBVisible"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("False")]
         public bool TrackActiveConnectionInConnectionTree {
             get {

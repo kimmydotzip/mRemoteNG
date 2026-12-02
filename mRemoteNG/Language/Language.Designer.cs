@@ -8582,5 +8582,32 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("_Connection", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Favorites toolbar.
+        /// </summary>
+        internal static string FavoritesToolbar {
+            get {
+                return ResourceManager.GetString("FavoritesToolbar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No favorites.
+        /// </summary>
+        internal static string NoFavorites {
+            get {
+                return ResourceManager.GetString("NoFavorites", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Set Favorite to True on a connection to add it here.
+        /// </summary>
+        internal static string NoFavoritesHint {
+            get {
+                return ResourceManager.GetString("NoFavoritesHint", resourceCulture);
+            }
+        }
     }
 }

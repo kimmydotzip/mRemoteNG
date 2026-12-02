@@ -27,6 +27,7 @@ namespace mRemoteNG.UI.Menu
         public ToolStripMenuItem _mMenViewExtAppsToolbar;
         public ToolStripMenuItem _mMenViewQuickConnectToolbar;
         public ToolStripMenuItem _mMenViewMultiSshToolbar;
+        private ToolStripMenuItem _mMenViewFavoritesToolbar;
         private ToolStripMenuItem _mMenViewResetLayout;
         public ToolStripMenuItem _mMenViewLockToolbars;
         private readonly PanelAdder _panelAdder;
@@ -35,6 +36,7 @@ namespace mRemoteNG.UI.Menu
         public ToolStrip TsExternalTools { get; set; }
         public ToolStrip TsQuickConnect { get; set; }
         public ToolStrip TsMultiSsh { get; set; }
+        public ToolStrip TsFavorites { get; set; }
         public FullscreenHandler FullscreenHandler { get; set; }
         public FrmMain MainForm { get; set; }
 
@@ -61,6 +63,7 @@ namespace mRemoteNG.UI.Menu
             _mMenReconnectAll = new ToolStripMenuItem();
             _mMenViewExtAppsToolbar = new ToolStripMenuItem();
             _mMenViewMultiSshToolbar = new ToolStripMenuItem();
+            _mMenViewFavoritesToolbar = new ToolStripMenuItem();
             _mMenViewFullscreen = new ToolStripMenuItem();
 
             // 
@@ -75,6 +78,7 @@ namespace mRemoteNG.UI.Menu
                 _mMenViewQuickConnectToolbar,
                 _mMenViewExtAppsToolbar,
                 _mMenViewMultiSshToolbar,
+                _mMenViewFavoritesToolbar,
                 _mMenViewSep1,
                 _mMenReconnectAll,
                 _mMenViewAddConnectionPanel,
@@ -189,6 +193,13 @@ namespace mRemoteNG.UI.Menu
             _mMenViewMultiSshToolbar.Text = Language.MultiSshToolbar;
             _mMenViewMultiSshToolbar.Click += mMenViewMultiSSHToolbar_Click;
             // 
+            // mMenViewFavoritesToolbar
+            // 
+            _mMenViewFavoritesToolbar.Name = "mMenViewFavoritesToolbar";
+            _mMenViewFavoritesToolbar.Size = new System.Drawing.Size(228, 22);
+            _mMenViewFavoritesToolbar.Text = Language.FavoritesToolbar;
+            _mMenViewFavoritesToolbar.Click += (_, _) => TsFavorites.Visible = !TsFavorites.Visible;
+            // 
             // mMenViewFullscreen
             // 
             _mMenViewFullscreen.Image = Properties.Resources.FullScreen_16x;
@@ -214,6 +225,7 @@ namespace mRemoteNG.UI.Menu
             _mMenViewQuickConnectToolbar.Text = Language.QuickConnectToolbar;
             _mMenViewExtAppsToolbar.Text = Language.ExternalToolsToolbar;
             _mMenViewMultiSshToolbar.Text = Language.MultiSshToolbar;
+            _mMenViewFavoritesToolbar.Text = Language.FavoritesToolbar;
             _mMenViewFullscreen.Text = Language.Fullscreen;
         }
 
@@ -229,6 +241,7 @@ namespace mRemoteNG.UI.Menu
             _mMenViewExtAppsToolbar.Checked = TsExternalTools.Visible;
             _mMenViewQuickConnectToolbar.Checked = TsQuickConnect.Visible;
             _mMenViewMultiSshToolbar.Checked = TsMultiSsh.Visible;
+            _mMenViewFavoritesToolbar.Checked = TsFavorites.Visible;
 
             _mMenViewConnectionPanels.DropDownItems.Clear();
 

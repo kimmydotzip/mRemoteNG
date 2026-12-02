@@ -47,6 +47,7 @@ namespace mRemoteNG.UI.Forms
             this.tsContainer = new System.Windows.Forms.ToolStripContainer();
             this._quickConnectToolStrip = new mRemoteNG.UI.Controls.QuickConnectToolStrip();
             this._multiSshToolStrip = new mRemoteNG.UI.Controls.MultiSshToolStrip();
+            this._favoritesToolStrip = new mRemoteNG.UI.Controls.FavoritesToolStrip();
             this._externalToolsToolStrip = new mRemoteNG.UI.Controls.ExternalToolsToolStrip();
             this.tmrAutoSave = new System.Windows.Forms.Timer(this.components);
             this.vsToolStripExtender = new WeifenLuo.WinFormsUI.Docking.VisualStudioToolStripExtender(this.components);
@@ -167,6 +168,7 @@ namespace mRemoteNG.UI.Forms
             this.tsContainer.TopToolStripPanel.Controls.Add(this._quickConnectToolStrip);
             this.tsContainer.TopToolStripPanel.Controls.Add(this._multiSshToolStrip);
             this.tsContainer.TopToolStripPanel.Controls.Add(this._externalToolsToolStrip);
+            this.tsContainer.TopToolStripPanel.Controls.Add(this._favoritesToolStrip);
             this.tsContainer.TopToolStripPanel.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
             // 
             // _quickConnectToolStrip
@@ -187,6 +189,14 @@ namespace mRemoteNG.UI.Forms
             this._multiSshToolStrip.Name = "_multiSshToolStrip";
             this._multiSshToolStrip.Size = new System.Drawing.Size(376, 25);
             this._multiSshToolStrip.TabIndex = 1;
+            // 
+            // _favoritesToolStrip
+            // 
+            this._favoritesToolStrip.Dock = System.Windows.Forms.DockStyle.None;
+            this._favoritesToolStrip.Location = new System.Drawing.Point(3, 50);
+            this._favoritesToolStrip.Name = "_favoritesToolStrip";
+            this._favoritesToolStrip.Size = new System.Drawing.Size(200, 25);
+            this._favoritesToolStrip.TabIndex = 19;
             // 
             // _externalToolsToolStrip
             // 
@@ -266,6 +276,7 @@ namespace mRemoteNG.UI.Forms
         internal mRemoteNG.UI.Controls.QuickConnectToolStrip _quickConnectToolStrip;
         internal mRemoteNG.UI.Controls.ExternalToolsToolStrip _externalToolsToolStrip;
 		internal mRemoteNG.UI.Controls.MultiSshToolStrip _multiSshToolStrip;
+        internal mRemoteNG.UI.Controls.FavoritesToolStrip _favoritesToolStrip;
         //theming support
         private WeifenLuo.WinFormsUI.Docking.VisualStudioToolStripExtender vsToolStripExtender;
         private System.Windows.Forms.ToolStripMenuItem tsModeAdmin;
