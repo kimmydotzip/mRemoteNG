@@ -338,6 +338,7 @@ namespace mRemoteNG.UI.Forms
         {
             fileMenu.ApplyLanguage();
             sessionsMenu.ApplyLanguage();
+            connectionMenu.ApplyLanguage();
             viewMenu.ApplyLanguage();
             toolsMenu.ApplyLanguage();
             helpMenu.ApplyLanguage();

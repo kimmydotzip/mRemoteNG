@@ -3109,4 +3109,7 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="RestoreTab" xml:space="preserve">
     <value>Restore tab</value>
   </data>
+  <data name="_Connection" xml:space="preserve">
+    <value>&amp;Connection</value>
+  </data>
 </root>

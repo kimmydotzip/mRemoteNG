@@ -39,6 +39,7 @@ namespace mRemoteNG.UI.Forms
             this.msMain = new System.Windows.Forms.MenuStrip();
             this.fileMenu = new mRemoteNG.UI.Menu.FileMenu();
             this.sessionsMenu = new mRemoteNG.UI.Menu.SessionsMenu();
+            this.connectionMenu = new mRemoteNG.UI.Menu.ConnectionMenu();
             this.viewMenu = new mRemoteNG.UI.Menu.ViewMenu();
             this.toolsMenu = new mRemoteNG.UI.Menu.ToolsMenu();
             this.helpMenu = new mRemoteNG.UI.Menu.HelpMenu();
@@ -77,6 +78,7 @@ namespace mRemoteNG.UI.Forms
             this.msMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.fileMenu,
             this.sessionsMenu,
+            this.connectionMenu,
             this.viewMenu,
             this.toolsMenu,
             this.helpMenu});
@@ -102,6 +104,13 @@ namespace mRemoteNG.UI.Forms
             this.sessionsMenu.Name = "mMenSessions";
             this.sessionsMenu.Size = new System.Drawing.Size(61, 19);
             this.sessionsMenu.Text = "&Sessions";
+            // 
+            // connectionMenu
+            // 
+            this.connectionMenu.Margin = new System.Windows.Forms.Padding(0, 3, 0, 3);
+            this.connectionMenu.Name = "mMenConnection";
+            this.connectionMenu.Size = new System.Drawing.Size(81, 19);
+            this.connectionMenu.Text = "&Connection";
             // 
             // viewMenu
             // 
@@ -250,6 +259,7 @@ namespace mRemoteNG.UI.Forms
         private System.ComponentModel.IContainer components;
         private Menu.FileMenu fileMenu;
         private Menu.SessionsMenu sessionsMenu;
+        private Menu.ConnectionMenu connectionMenu;
         private Menu.ViewMenu viewMenu;
         private Menu.ToolsMenu toolsMenu;
         private Menu.HelpMenu helpMenu;

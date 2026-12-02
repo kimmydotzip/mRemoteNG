@@ -60,7 +60,7 @@ namespace mRemoteNG.UI.Window
             connDock.ActiveContentChanged += ConnDockOnActiveContentChanged;
         }
 
-        private InterfaceControl GetInterfaceControl()
+        internal InterfaceControl GetInterfaceControl()
         {
             // A minimized tab that has slid out of the bottom strip is the active content but not the active
             // document; without this the tab menu opened on it would act on whichever document is selected.
@@ -606,7 +606,7 @@ namespace mRemoteNG.UI.Window
 
         #region Tab Actions
 
-        private void ToggleSmartSize()
+        internal void ToggleSmartSize()
         {
             try
             {
@@ -625,7 +625,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private void TransferFile()
+        internal void TransferFile()
         {
             try
             {
@@ -674,7 +674,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private void ToggleViewOnly()
+        internal void ToggleViewOnly()
         {
             try
             {
@@ -705,7 +705,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private void RefreshScreen()
+        internal void RefreshScreen()
         {
             try
             {
@@ -719,7 +719,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private void SendSpecialKeys(ProtocolVNC.SpecialKeys keys)
+        internal void SendSpecialKeys(ProtocolVNC.SpecialKeys keys)
         {
             try
             {
@@ -733,7 +733,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private void ToggleFullscreen()
+        internal void ToggleFullscreen()
         {
             try
             {
@@ -763,7 +763,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private void ShowPuttySettingsDialog()
+        internal void ShowPuttySettingsDialog()
         {
             try
             {
@@ -802,7 +802,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private void StartExternalApp(ExternalTool externalTool)
+        internal void StartExternalApp(ExternalTool externalTool)
         {
             try
             {
@@ -816,7 +816,7 @@ namespace mRemoteNG.UI.Window
         }
 
 
-        private void CloseTabMenu()
+        internal void CloseTabMenu()
         {
             ConnectionTab selectedTab = GetSelectedConnectionTab();
             if (selectedTab == null) return;
@@ -940,7 +940,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private void Reconnect()
+        internal void Reconnect()
         {
             try
             {
@@ -984,7 +984,7 @@ namespace mRemoteNG.UI.Window
             }
         }
 
-        private ConnectionTab GetSelectedConnectionTab()
+        internal ConnectionTab GetSelectedConnectionTab()
         {
             return GetInterfaceControl()?.Parent as ConnectionTab;
         }

@@ -8573,5 +8573,14 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("RestoreTab", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to &amp;Connection.
+        /// </summary>
+        internal static string _Connection {
+            get {
+                return ResourceManager.GetString("_Connection", resourceCulture);
+            }
+        }
     }
 }
