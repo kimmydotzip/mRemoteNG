@@ -1114,7 +1114,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 Event_Disconnected(this, reason, discReason);
             }
 
-            if (Properties.OptionsAdvancedPage.Default.ReconnectOnDisconnect)
+            if (Properties.OptionsAdvancedPage.Default.ReconnectOnDisconnect && !IsDeliberateLogoff(ReadExtendedDisconnectReason()))
             {
                 ReconnectGroup = new ReconnectGroup();
                 ReconnectGroup.CloseClicked += Event_ReconnectGroupCloseClicked;
@@ -1129,6 +1129,26 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 Close();
             }
         }
+
+        private int ReadExtendedDisconnectReason()
+        {
+            try
+            {
+                return (int)_rdpClient.ExtendedDisconnectReason;
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage("Could not read the RDP extended disconnect reason", ex, MessageClass.WarningMsg);
+                return 0;
+            }
+        }
+
+        /// <summary>
+        /// True when the session ended because the user logged off (exDiscReasonAPIInitiatedLogoff = 2,
+        /// exDiscReasonLogoffByUser = 12), from inside the session or through Log off. Reconnecting then would
+        /// log the user straight back in, so the tab closes instead.
+        /// </summary>
+        internal static bool IsDeliberateLogoff(int extendedDisconnectReason) => extendedDisconnectReason is 2 or 12;
 
         private void RDPEvent_OnConnecting()
         {
