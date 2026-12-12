@@ -42,7 +42,6 @@ namespace mRemoteNG.Connection.Protocol.RDP
         protected readonly FrmMain _frmMain = FrmMain.Default;
         protected bool loginComplete;
         private bool _alertOnIdleDisconnect;
-        private bool _focusingTab;
         // Read from 1Password by ReadExternalCredentialsAsync, and used once by SetCredentials and SetRdGateway
         private ExternalConnectors.OP.OnePasswordRead _onePasswordRead;
         private ExternalConnectors.OP.OnePasswordRead _onePasswordGatewayRead;
@@ -1160,24 +1159,12 @@ namespace mRemoteNG.Connection.Protocol.RDP
 
         private void RdpClient_GotFocus(object sender, EventArgs e)
         {
-            // Focusing the tab hands focus straight back to its active control, this RDP control, which
-            // raises GotFocus again. Without the guard that recursed until the process crashed
-            // (0xC000041D, an exception thrown inside a window message callback).
-            if (_focusingTab || Control?.Parent?.Parent is not ConnectionTab tab || tab.IsDisposed)
-                return;
-
-            if (ReferenceEquals(tab.DockPanel?.ActiveContent, tab))
-                return;
-
-            _focusingTab = true;
-            try
-            {
-                tab.Focus();
-            }
-            finally
-            {
-                _focusingTab = false;
-            }
+            // Only records which tab is current. This used to call ConnectionTab.Focus() just so the tab's
+            // GotFocus handler would record it, but the tab hands focus straight back to this control, which
+            // recursed until the process crashed (0xC000041D) and, when it didn't, left keystrokes from tools
+            // such as KeePass AutoType with the tab instead of the session.
+            if (Control?.Parent?.Parent is ConnectionTab { IsDisposed: false } tab)
+                TabHelper.Instance.CurrentTab = tab;
         }
         #endregion
 
