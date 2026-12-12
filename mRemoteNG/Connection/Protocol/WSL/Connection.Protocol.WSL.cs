@@ -50,7 +50,7 @@ namespace mRemoteNG.Connection.Protocol.WSL
                 string wslExe = @"C:\Windows\System32\wsl.exe";
                 
                 // Build arguments based on connection info
-                string arguments = BuildWslArguments();
+                string arguments = BuildWslArguments(_connectionInfo.Hostname, _connectionInfo.Username);
 
                 _consoleControl.StartProcess(wslExe, arguments);
 
@@ -90,28 +90,56 @@ namespace mRemoteNG.Connection.Protocol.WSL
             }
         }
 
-        private string BuildWslArguments()
+        /// <summary>
+        /// Builds the wsl.exe arguments: the hostname is the distribution, the username the Linux user.
+        /// Both come from the connections file, which is routinely shared and imported, so each must stay a
+        /// single argument: a hostname such as "Ubuntu -e calc.exe" would otherwise run a program. Values that
+        /// could be read as more than one argument, or as an option, are refused rather than cleaned up.
+        /// </summary>
+        internal static string BuildWslArguments(string rawHostname, string rawUsername)
         {
+            string hostname = (rawHostname ?? string.Empty).Trim();
+            string username = (rawUsername ?? string.Empty).Trim();
             string arguments = "";
 
-            // If a hostname is specified, treat it as a distribution name
-            if (!string.IsNullOrEmpty(_connectionInfo.Hostname))
+            // WSL doesn't use localhost as a distribution name: it means the default distribution
+            if (hostname.Length > 0 && !hostname.Equals("localhost", StringComparison.OrdinalIgnoreCase))
             {
-                string hostname = _connectionInfo.Hostname.Trim();
-                // Check if it's not localhost (WSL doesn't use localhost as a distribution name)
-                if (!hostname.Equals("localhost", StringComparison.OrdinalIgnoreCase))
-                {
-                    arguments = $"-d {hostname}";
-                }
+                // The offending value is deliberately not echoed: it may carry control characters into the log
+                if (!IsSafeWslToken(hostname))
+                    throw new ArgumentException("Refusing to start WSL session: the distribution name contains characters that are not allowed.");
+
+                arguments = $"-d {hostname}";
             }
 
-            // If username is specified, we can try to use it
-            if (!string.IsNullOrEmpty(_connectionInfo.Username))
+            if (username.Length > 0)
             {
-                arguments += $" -u {_connectionInfo.Username}";
+                if (!IsSafeWslToken(username))
+                    throw new ArgumentException("Refusing to start WSL session: the username contains characters that are not allowed.");
+
+                arguments += $" -u {username}";
             }
 
             return arguments.Trim();
+        }
+
+        /// <summary>
+        /// True only for a value that reaches wsl.exe as one argument that isn't an option: no whitespace,
+        /// control characters or double quotes (argument parsing strips quotes, so they could hide a leading
+        /// '-'), and no leading '-'. The same rule the Terminal protocol applies to ssh.exe.
+        /// </summary>
+        private static bool IsSafeWslToken(string value)
+        {
+            if (string.IsNullOrEmpty(value) || value[0] == '-')
+                return false;
+
+            foreach (char c in value)
+            {
+                if (char.IsWhiteSpace(c) || char.IsControl(c) || c == '"')
+                    return false;
+            }
+
+            return true;
         }
 
         public override void Focus()
