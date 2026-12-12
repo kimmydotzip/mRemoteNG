@@ -96,6 +96,32 @@ public class XmlConnectionsRoundTripTests
 
     [Test]
     [Apartment(ApartmentState.STA)]
+    public void SavedCameraAndDeviceRedirectionAndTheirInheritanceAreLoadedBack()
+    {
+        ContainerInfo folder = (ContainerInfo)_connection.Parent;
+        folder.RedirectCameras = true;
+        folder.RedirectPnpDevices = true;
+        _connection.RedirectCameras = true;
+        ConnectionInfo inheriting = folder.Children.Single(c => c.Name == "con2");
+        inheriting.Inheritance.RedirectCameras = true;
+        inheriting.Inheritance.RedirectPnpDevices = true;
+
+        var deserializer = new XmlConnectionsDeserializer(() => _root.PasswordString.ConvertToSecureString());
+        ConnectionTreeModel loaded = deserializer.Deserialize(SaveLikeTheApp());
+
+        ConnectionInfo loadedConnection = loaded.GetRecursiveChildList().Single(c => c.Name == "con1");
+        ConnectionInfo loadedInheriting = loaded.GetRecursiveChildList().Single(c => c.Name == "con2");
+        Assert.That(loadedConnection.RedirectCameras, Is.True);
+        Assert.That(loadedConnection.RedirectPnpDevices, Is.False);
+        Assert.That(loadedConnection.Inheritance.RedirectCameras, Is.False);
+        Assert.That(loadedInheriting.Inheritance.RedirectCameras, Is.True);
+        Assert.That(loadedInheriting.Inheritance.RedirectPnpDevices, Is.True);
+        Assert.That(loadedInheriting.RedirectCameras, Is.True, "inherited from the folder");
+        Assert.That(loadedInheriting.RedirectPnpDevices, Is.True, "inherited from the folder");
+    }
+
+    [Test]
+    [Apartment(ApartmentState.STA)]
     public void SavedRedirectWebAuthnAndItsInheritanceAreLoadedBack()
     {
         string savedXml = SaveLikeTheApp();

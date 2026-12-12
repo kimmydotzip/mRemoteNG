@@ -436,6 +436,18 @@ namespace mRemoteNG.Connection
         public bool RedirectWebAuthn { get; set; }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 7),
+         LocalizedAttributes.LocalizedDisplayNameInherit(nameof(Language.RedirectCameras)),
+         LocalizedAttributes.LocalizedDescriptionInherit(nameof(Language.PropertyDescriptionRedirectCameras)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter))]
+        public bool RedirectCameras { get; set; }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 7),
+         LocalizedAttributes.LocalizedDisplayNameInherit(nameof(Language.RedirectPnpDevices)),
+         LocalizedAttributes.LocalizedDescriptionInherit(nameof(Language.PropertyDescriptionRedirectPnpDevices)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter))]
+        public bool RedirectPnpDevices { get; set; }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 7),
          LocalizedAttributes.LocalizedDisplayNameInherit(nameof(Language.Sounds)),
          LocalizedAttributes.LocalizedDescriptionInherit(nameof(Language.PropertyDescriptionRedirectSounds)),
          TypeConverter(typeof(MiscTools.YesNoTypeConverter))]

@@ -145,6 +145,13 @@ namespace mRemoteNG.Config.Serializers.MiscSerializers
                 case "redirectwebauthn":
                     connectionInfo.RedirectWebAuthn = value == "1";
                     break;
+                // "*" for every device, or a list of the ones to redirect; empty redirects none
+                case "camerastoredirect":
+                    connectionInfo.RedirectCameras = !string.IsNullOrWhiteSpace(value);
+                    break;
+                case "devicestoredirect":
+                    connectionInfo.RedirectPnpDevices = !string.IsNullOrWhiteSpace(value);
+                    break;
                 case "redirectdrives":
                     connectionInfo.RedirectDiskDrives = (value == "1" ? RDPDiskDrives.Local : RDPDiskDrives.None);
                     break;

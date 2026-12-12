@@ -598,6 +598,10 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
                     connectionInfo.Inheritance.Color = xmlnode.GetAttributeAsBool("InheritColor");
                     connectionInfo.RedirectWebAuthn = xmlnode.GetAttributeAsBool("RedirectWebAuthn");
                     connectionInfo.Inheritance.RedirectWebAuthn = xmlnode.GetAttributeAsBool("InheritRedirectWebAuthn");
+                    connectionInfo.RedirectCameras = xmlnode.GetAttributeAsBool("RedirectCameras");
+                    connectionInfo.Inheritance.RedirectCameras = xmlnode.GetAttributeAsBool("InheritRedirectCameras");
+                    connectionInfo.RedirectPnpDevices = xmlnode.GetAttributeAsBool("RedirectPnpDevices");
+                    connectionInfo.Inheritance.RedirectPnpDevices = xmlnode.GetAttributeAsBool("InheritRedirectPnpDevices");
                 }
 
                 switch (_confVersion)

@@ -440,6 +440,18 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Csv
                 connectionRecord.RedirectWebAuthn = redirectWebAuthn;
             }
 
+            if (headers.Contains("RedirectCameras") &&
+                bool.TryParse(connectionCsv[headers.IndexOf("RedirectCameras")], out bool redirectCameras))
+            {
+                connectionRecord.RedirectCameras = redirectCameras;
+            }
+
+            if (headers.Contains("RedirectPnpDevices") &&
+                bool.TryParse(connectionCsv[headers.IndexOf("RedirectPnpDevices")], out bool redirectPnpDevices))
+            {
+                connectionRecord.RedirectPnpDevices = redirectPnpDevices;
+            }
+
             if (headers.Contains("RedirectSound"))
             {
                 if (Enum.TryParse(connectionCsv[headers.IndexOf("RedirectSound")], out RDPSounds value))
@@ -731,6 +743,18 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Csv
                 bool.TryParse(connectionCsv[headers.IndexOf("InheritRedirectWebAuthn")], out bool inheritRedirectWebAuthn))
             {
                 connectionRecord.Inheritance.RedirectWebAuthn = inheritRedirectWebAuthn;
+            }
+
+            if (headers.Contains("InheritRedirectCameras") &&
+                bool.TryParse(connectionCsv[headers.IndexOf("InheritRedirectCameras")], out bool inheritRedirectCameras))
+            {
+                connectionRecord.Inheritance.RedirectCameras = inheritRedirectCameras;
+            }
+
+            if (headers.Contains("InheritRedirectPnpDevices") &&
+                bool.TryParse(connectionCsv[headers.IndexOf("InheritRedirectPnpDevices")], out bool inheritRedirectPnpDevices))
+            {
+                connectionRecord.Inheritance.RedirectPnpDevices = inheritRedirectPnpDevices;
             }
 
             if (headers.Contains("InheritRedirectSound"))

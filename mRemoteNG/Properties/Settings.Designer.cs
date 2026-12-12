@@ -241,6 +241,30 @@ namespace mRemoteNG.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ConDefaultRedirectCameras {
+            get {
+                return ((bool)(this["ConDefaultRedirectCameras"]));
+            }
+            set {
+                this["ConDefaultRedirectCameras"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool ConDefaultRedirectPnpDevices {
+            get {
+                return ((bool)(this["ConDefaultRedirectPnpDevices"]));
+            }
+            set {
+                this["ConDefaultRedirectPnpDevices"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("DoNotPlay")]
         public string ConDefaultRedirectSound {
             get {
@@ -560,6 +584,30 @@ namespace mRemoteNG.Properties {
             }
             set {
                 this["InhDefaultRedirectWebAuthn"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool InhDefaultRedirectCameras {
+            get {
+                return ((bool)(this["InhDefaultRedirectCameras"]));
+            }
+            set {
+                this["InhDefaultRedirectCameras"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool InhDefaultRedirectPnpDevices {
+            get {
+                return ((bool)(this["InhDefaultRedirectPnpDevices"]));
+            }
+            set {
+                this["InhDefaultRedirectPnpDevices"] = value;
             }
         }
         

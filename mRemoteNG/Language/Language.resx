@@ -3121,4 +3121,22 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="NoFavoritesHint" xml:space="preserve">
     <value>Set Favorite to True on a connection to add it here</value>
   </data>
+  <data name="RedirectCameras" xml:space="preserve">
+    <value>Cameras</value>
+  </data>
+  <data name="PropertyDescriptionRedirectCameras" xml:space="preserve">
+    <value>Select whether this computer's cameras (webcams) should be available in the remote session, including cameras plugged in later. Requires Windows 10 1803 or later here, and a remote host that allows video capture redirection.</value>
+  </data>
+  <data name="RedirectPnpDevices" xml:space="preserve">
+    <value>Plug and play devices</value>
+  </data>
+  <data name="PropertyDescriptionRedirectPnpDevices" xml:space="preserve">
+    <value>Select whether this computer's supported plug and play devices (such as phones and media players) should be available in the remote session, including devices plugged in later.</value>
+  </data>
+  <data name="RdpCameraRedirectionFailed" xml:space="preserve">
+    <value>Camera redirection could not be set up. The connection continues without it.</value>
+  </data>
+  <data name="RdpPnpDeviceRedirectionFailed" xml:space="preserve">
+    <value>Plug and play device redirection could not be set up. The connection continues without it.</value>
+  </data>
 </root>

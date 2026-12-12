@@ -389,6 +389,24 @@ public class AbstractConnectionInfoDataTests
     }
 
     [Test]
+    public void RedirectCamerasNotifiesOnValueChange()
+    {
+        var wasCalled = false;
+        _testAbstractConnectionInfoData.PropertyChanged += (sender, args) => wasCalled = true;
+        _testAbstractConnectionInfoData.RedirectCameras = true;
+        Assert.That(wasCalled, Is.True);
+    }
+
+    [Test]
+    public void RedirectPnpDevicesNotifiesOnValueChange()
+    {
+        var wasCalled = false;
+        _testAbstractConnectionInfoData.PropertyChanged += (sender, args) => wasCalled = true;
+        _testAbstractConnectionInfoData.RedirectPnpDevices = true;
+        Assert.That(wasCalled, Is.True);
+    }
+
+    [Test]
     public void RedirectSoundNotifiesOnValueChange()
     {
         var wasCalled = false;

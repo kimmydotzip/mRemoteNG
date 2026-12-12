@@ -188,6 +188,8 @@ namespace mRemoteNGTests.Config.Serializers.ConnectionSerializers.Csv
                 RedirectPrinters = true,
                 RedirectSmartCards = true,
                 RedirectWebAuthn = true,
+                RedirectCameras = true,
+                RedirectPnpDevices = true,
                 RedirectSound = RDPSounds.LeaveAtRemoteComputer,
                 RedirectAudioCapture = true,
                 RedirectKeys = true,

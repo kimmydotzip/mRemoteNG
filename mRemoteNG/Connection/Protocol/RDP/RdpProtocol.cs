@@ -958,6 +958,59 @@ namespace mRemoteNG.Connection.Protocol.RDP
             {
                 Runtime.MessageCollector.AddExceptionStackTrace(Language.RdpSetRedirectionFailed, ex);
             }
+
+            // Left as the control has them unless asked for: neither is redirected by default
+            if (connectionInfo.RedirectCameras)
+                SetCameraRedirection();
+            if (connectionInfo.RedirectPnpDevices)
+                SetPnpDeviceRedirection();
+        }
+
+        /// <summary>
+        /// Redirects every local camera, including ones plugged in during the session, as mstsc does for
+        /// camerastoredirect:s:*. Needs the Windows 10 1803 control or later; without it the session carries on
+        /// without cameras.
+        /// </summary>
+        private void SetCameraRedirection()
+        {
+            try
+            {
+                IMsRdpCameraRedirConfigCollection cameras =
+                    ((IMsRdpClientNonScriptable7)((AxHost)Control).GetOcx()).CameraRedirConfigCollection;
+                cameras.Rescan();
+                cameras.RedirectByDefault = true;
+                for (uint i = 0; i < cameras.Count; i++)
+                    cameras.ByIndex[i].Redirected = true;
+
+                Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, $"Camera redirection: {cameras.Count} camera(s) redirected", true);
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage(Language.RdpCameraRedirectionFailed, ex, MessageClass.WarningMsg, false);
+            }
+        }
+
+        /// <summary>
+        /// Redirects every supported plug and play device, including ones plugged in during the session, as mstsc
+        /// does for devicestoredirect:s:*.
+        /// </summary>
+        private void SetPnpDeviceRedirection()
+        {
+            try
+            {
+                IMsRdpClientNonScriptable3 nonScriptable = (IMsRdpClientNonScriptable3)((AxHost)Control).GetOcx();
+                nonScriptable.RedirectDynamicDevices = true;
+                IMsRdpDeviceCollection devices = nonScriptable.DeviceCollection;
+                devices.RescanDevices(true);
+                for (uint i = 0; i < devices.DeviceCount; i++)
+                    devices.DeviceByIndex[i].RedirectionState = true;
+
+                Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, $"Plug and play redirection: {devices.DeviceCount} device(s) redirected", true);
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage(Language.RdpPnpDeviceRedirectionFailed, ex, MessageClass.WarningMsg, false);
+            }
         }
 
         private void SetDriveRedirection()

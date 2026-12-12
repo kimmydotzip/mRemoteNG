@@ -8609,5 +8609,59 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("NoFavoritesHint", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Cameras.
+        /// </summary>
+        internal static string RedirectCameras {
+            get {
+                return ResourceManager.GetString("RedirectCameras", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select whether this computer's cameras (webcams) should be available in the remote session, including cameras plugged in later. Requires Windows 10 1803 or later here, and a remote host that allows video capture redirection..
+        /// </summary>
+        internal static string PropertyDescriptionRedirectCameras {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionRedirectCameras", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Plug and play devices.
+        /// </summary>
+        internal static string RedirectPnpDevices {
+            get {
+                return ResourceManager.GetString("RedirectPnpDevices", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Select whether this computer's supported plug and play devices (such as phones and media players) should be available in the remote session, including devices plugged in later..
+        /// </summary>
+        internal static string PropertyDescriptionRedirectPnpDevices {
+            get {
+                return ResourceManager.GetString("PropertyDescriptionRedirectPnpDevices", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Camera redirection could not be set up. The connection continues without it..
+        /// </summary>
+        internal static string RdpCameraRedirectionFailed {
+            get {
+                return ResourceManager.GetString("RdpCameraRedirectionFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Plug and play device redirection could not be set up. The connection continues without it..
+        /// </summary>
+        internal static string RdpPnpDeviceRedirectionFailed {
+            get {
+                return ResourceManager.GetString("RdpPnpDeviceRedirectionFailed", resourceCulture);
+            }
+        }
     }
 }

@@ -228,6 +228,24 @@ public class RemoteDesktopConnectionDeserializerTests
         Assert.That(connectionInfo.RedirectWebAuthn, Is.EqualTo(expected));
     }
 
+    [TestCase("", false)]
+    [TestCase("*", true)]
+    [TestCase(@"\\?\usb#vid_046d&pid_085e#cam", true)]
+    public void CameraRedirectionImported(string value, bool expected)
+    {
+        var connectionInfo = Import("full address:s:host", $"camerastoredirect:s:{value}");
+        Assert.That(connectionInfo.RedirectCameras, Is.EqualTo(expected));
+    }
+
+    [TestCase("", false)]
+    [TestCase("*", true)]
+    [TestCase("DynamicDevices", true)]
+    public void PnpDeviceRedirectionImported(string value, bool expected)
+    {
+        var connectionInfo = Import("full address:s:host", $"devicestoredirect:s:{value}");
+        Assert.That(connectionInfo.RedirectPnpDevices, Is.EqualTo(expected));
+    }
+
     [Test]
     public void GatewayUsernameAndDomainImported()
     {

@@ -453,6 +453,8 @@ namespace mRemoteNG.Connection
             RedirectPorts = Settings.Default.ConDefaultRedirectPorts;
             RedirectSmartCards = Settings.Default.ConDefaultRedirectSmartCards;
             RedirectWebAuthn = Settings.Default.ConDefaultRedirectWebAuthn;
+            RedirectCameras = Settings.Default.ConDefaultRedirectCameras;
+            RedirectPnpDevices = Settings.Default.ConDefaultRedirectPnpDevices;
             RedirectAudioCapture = Settings.Default.ConDefaultRedirectAudioCapture;
             RedirectSound = (RDPSounds)Enum.Parse(typeof(RDPSounds), Settings.Default.ConDefaultRedirectSound);
             SoundQuality = (RDPSoundQuality)Enum.Parse(typeof(RDPSoundQuality), Settings.Default.ConDefaultSoundQuality);

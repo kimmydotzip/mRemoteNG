@@ -167,6 +167,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
             dataTable.Columns.Add("InheritRedirectPrinters", typeof(bool));
             dataTable.Columns.Add("InheritRedirectSmartCards", typeof(bool));
             dataTable.Columns.Add(INHERIT_REDIRECT_WEBAUTHN, typeof(bool));
+            dataTable.Columns.Add("InheritRedirectCameras", typeof(bool));
+            dataTable.Columns.Add("InheritRedirectPnpDevices", typeof(bool));
             dataTable.Columns.Add("InheritRedirectSound", typeof(bool));
             dataTable.Columns.Add("InheritRenderingEngine", typeof(bool));
             dataTable.Columns.Add(INHERIT_TERMINAL_BACKEND, typeof(bool));
@@ -232,6 +234,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
             dataTable.Columns.Add("RedirectPrinters", typeof(bool));
             dataTable.Columns.Add("RedirectSmartCards", typeof(bool));
             dataTable.Columns.Add("RedirectWebAuthn", typeof(bool));
+            dataTable.Columns.Add("RedirectCameras", typeof(bool));
+            dataTable.Columns.Add("RedirectPnpDevices", typeof(bool));
             dataTable.Columns.Add("RedirectSound", typeof(string));
             dataTable.Columns.Add("RenderingEngine", typeof(string));
             dataTable.Columns.Add("TerminalBackend", typeof(string));
@@ -356,6 +360,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
             isFieldNotChange = isFieldNotChange && dataRow["RedirectPrinters"].Equals(connectionInfo.RedirectPrinters);
             isFieldNotChange = isFieldNotChange && dataRow["RedirectSmartCards"].Equals(connectionInfo.RedirectSmartCards);
             isFieldNotChange = isFieldNotChange && dataRow["RedirectWebAuthn"].Equals(connectionInfo.RedirectWebAuthn);
+            isFieldNotChange = isFieldNotChange && dataRow["RedirectCameras"].Equals(connectionInfo.RedirectCameras);
+            isFieldNotChange = isFieldNotChange && dataRow["RedirectPnpDevices"].Equals(connectionInfo.RedirectPnpDevices);
             isFieldNotChange = isFieldNotChange && dataRow["RedirectSound"].Equals(connectionInfo.RedirectSound.ToString());
             isFieldNotChange = isFieldNotChange && dataRow["RenderingEngine"].Equals(connectionInfo.RenderingEngine.ToString());
             isFieldNotChange = isFieldNotChange && dataRow["TerminalBackend"].Equals(connectionInfo.TerminalBackend.ToString());
@@ -433,6 +439,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
                     dataRow["InheritRedirectPrinters"].Equals(connectionInfo.Inheritance.RedirectPrinters) &&
                     dataRow["InheritRedirectSmartCards"].Equals(connectionInfo.Inheritance.RedirectSmartCards) &&
                     dataRow[INHERIT_REDIRECT_WEBAUTHN].Equals(connectionInfo.Inheritance.RedirectWebAuthn) &&
+                    dataRow["InheritRedirectCameras"].Equals(connectionInfo.Inheritance.RedirectCameras) &&
+                    dataRow["InheritRedirectPnpDevices"].Equals(connectionInfo.Inheritance.RedirectPnpDevices) &&
                     dataRow["InheritRedirectSound"].Equals(connectionInfo.Inheritance.RedirectSound) &&
                     dataRow["InheritRenderingEngine"].Equals(connectionInfo.Inheritance.RenderingEngine) &&
                     dataRow[INHERIT_TERMINAL_BACKEND].Equals(connectionInfo.Inheritance.TerminalBackend) &&
@@ -510,6 +518,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
                     dataRow["InheritRedirectPrinters"].Equals(false) &&
                     dataRow["InheritRedirectSmartCards"].Equals(false) &&
                     dataRow[INHERIT_REDIRECT_WEBAUTHN].Equals(false) &&
+                    dataRow["InheritRedirectCameras"].Equals(false) &&
+                    dataRow["InheritRedirectPnpDevices"].Equals(false) &&
                     dataRow["InheritRedirectSound"].Equals(false) &&
                     dataRow["InheritRenderingEngine"].Equals(false) &&
                     dataRow[INHERIT_TERMINAL_BACKEND].Equals(false) &&
@@ -622,6 +632,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
             dataRow["RedirectPrinters"] = connectionInfo.RedirectPrinters;
             dataRow["RedirectSmartCards"] = connectionInfo.RedirectSmartCards;
             dataRow["RedirectWebAuthn"] = connectionInfo.RedirectWebAuthn;
+            dataRow["RedirectCameras"] = connectionInfo.RedirectCameras;
+            dataRow["RedirectPnpDevices"] = connectionInfo.RedirectPnpDevices;
             dataRow["RedirectSound"] = connectionInfo.RedirectSound;
             dataRow["RenderingEngine"] = connectionInfo.RenderingEngine;
             dataRow["TerminalBackend"] = connectionInfo.TerminalBackend;
@@ -706,6 +718,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritRedirectPrinters"] = connectionInfo.Inheritance.RedirectPrinters;
                 dataRow["InheritRedirectSmartCards"] = connectionInfo.Inheritance.RedirectSmartCards;
                 dataRow[INHERIT_REDIRECT_WEBAUTHN] = connectionInfo.Inheritance.RedirectWebAuthn;
+                dataRow["InheritRedirectCameras"] = connectionInfo.Inheritance.RedirectCameras;
+                dataRow["InheritRedirectPnpDevices"] = connectionInfo.Inheritance.RedirectPnpDevices;
                 dataRow["InheritRedirectSound"] = connectionInfo.Inheritance.RedirectSound;
                 dataRow["InheritRenderingEngine"] = connectionInfo.Inheritance.RenderingEngine;
                 dataRow[INHERIT_TERMINAL_BACKEND] = connectionInfo.Inheritance.TerminalBackend;
@@ -789,6 +803,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Sql
                 dataRow["InheritRedirectPrinters"] = false;
                 dataRow["InheritRedirectSmartCards"] = false;
                 dataRow[INHERIT_REDIRECT_WEBAUTHN] = false;
+                dataRow["InheritRedirectCameras"] = false;
+                dataRow["InheritRedirectPnpDevices"] = false;
                 dataRow["InheritRedirectSound"] = false;
                 dataRow["InheritRenderingEngine"] = false;
                 dataRow[INHERIT_TERMINAL_BACKEND] = false;

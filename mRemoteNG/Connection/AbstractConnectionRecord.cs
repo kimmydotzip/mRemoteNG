@@ -96,6 +96,8 @@ namespace mRemoteNG.Connection
         private bool _redirectPorts;
         private bool _redirectSmartCards;
         private bool _redirectWebAuthn;
+        private bool _redirectCameras;
+        private bool _redirectPnpDevices;
         private RDPSounds _redirectSound;
         private RDPSoundQuality _soundQuality;
         private bool _redirectAudioCapture;
@@ -898,6 +900,28 @@ namespace mRemoteNG.Connection
         {
             get => GetPropertyValue("RedirectWebAuthn", _redirectWebAuthn);
             set => SetField(ref _redirectWebAuthn, value, "RedirectWebAuthn");
+        }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 6),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.RedirectCameras)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionRedirectCameras)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
+         AttributeUsedInProtocol(ProtocolType.RDP)]
+        public bool RedirectCameras
+        {
+            get => GetPropertyValue("RedirectCameras", _redirectCameras);
+            set => SetField(ref _redirectCameras, value, "RedirectCameras");
+        }
+
+        [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 6),
+         LocalizedAttributes.LocalizedDisplayName(nameof(Language.RedirectPnpDevices)),
+         LocalizedAttributes.LocalizedDescription(nameof(Language.PropertyDescriptionRedirectPnpDevices)),
+         TypeConverter(typeof(MiscTools.YesNoTypeConverter)),
+         AttributeUsedInProtocol(ProtocolType.RDP)]
+        public bool RedirectPnpDevices
+        {
+            get => GetPropertyValue("RedirectPnpDevices", _redirectPnpDevices);
+            set => SetField(ref _redirectPnpDevices, value, "RedirectPnpDevices");
         }
 
         [LocalizedAttributes.LocalizedCategory(nameof(Language.Redirect), 6),

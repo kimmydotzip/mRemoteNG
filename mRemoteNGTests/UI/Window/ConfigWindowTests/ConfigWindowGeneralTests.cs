@@ -274,6 +274,8 @@ namespace mRemoteNGTests.UI.Window.ConfigWindowTests
                         nameof(ConnectionInfo.RedirectPorts),
                         nameof(ConnectionInfo.RedirectSmartCards),
                         nameof(ConnectionInfo.RedirectWebAuthn),
+                        nameof(ConnectionInfo.RedirectCameras),
+                        nameof(ConnectionInfo.RedirectPnpDevices),
                         nameof(ConnectionInfo.RedirectSound),
                         nameof(ConnectionInfo.RedirectAudioCapture),
 			            nameof(ConnectionInfo.RdpVersion),
