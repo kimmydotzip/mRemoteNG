@@ -24,6 +24,7 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
             element.Add(new XAttribute("RedirectWebAuthn", connectionInfo.RedirectWebAuthn.ToString().ToLowerInvariant()));
             element.Add(new XAttribute("RedirectCameras", connectionInfo.RedirectCameras.ToString().ToLowerInvariant()));
             element.Add(new XAttribute("RedirectPnpDevices", connectionInfo.RedirectPnpDevices.ToString().ToLowerInvariant()));
+            element.Add(new XAttribute("NetworkConnectionType", connectionInfo.NetworkConnectionType));
         }
 
         protected override void SetInheritanceAttributes(XContainer element, IInheritable connectionInfo)
@@ -40,6 +41,8 @@ namespace mRemoteNG.Config.Serializers.ConnectionSerializers.Xml
                 element.Add(new XAttribute("InheritRedirectCameras", connectionInfo.Inheritance.RedirectCameras.ToString().ToLowerInvariant()));
             if (SaveInheritance && connectionInfo.Inheritance.RedirectPnpDevices)
                 element.Add(new XAttribute("InheritRedirectPnpDevices", connectionInfo.Inheritance.RedirectPnpDevices.ToString().ToLowerInvariant()));
+            if (SaveInheritance && connectionInfo.Inheritance.NetworkConnectionType)
+                element.Add(new XAttribute("InheritNetworkConnectionType", connectionInfo.Inheritance.NetworkConnectionType.ToString().ToLowerInvariant()));
         }
     }
 }
