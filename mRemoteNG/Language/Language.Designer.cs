@@ -8780,5 +8780,23 @@ namespace mRemoteNG.Resources.Language {
                 return ResourceManager.GetString("RdpNetworkAutoDetect", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to /connect: no connection named "{0}" was found. Use the connection's name, or its folder path such as Folder/Name..
+        /// </summary>
+        internal static string CommandLineConnectionNotFound {
+            get {
+                return ResourceManager.GetString("CommandLineConnectionNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to /connect: {0} connections match "{1}", so none was opened. Use the folder path, such as Folder/Name, to pick one..
+        /// </summary>
+        internal static string CommandLineConnectionAmbiguous {
+            get {
+                return ResourceManager.GetString("CommandLineConnectionAmbiguous", resourceCulture);
+            }
+        }
     }
 }

@@ -7,6 +7,7 @@ using mRemoteNG.Messages;
 using mRemoteNG.Themes;
 using mRemoteNG.UI.Forms;
 using mRemoteNG.Resources.Language;
+using mRemoteNG.Tools.Cmdline;
 using System;
 using System.Diagnostics;
 using System.Drawing;
@@ -298,6 +299,9 @@ namespace mRemoteNG.App
         {
             IntPtr singletonInstanceWindowHandle = GetRunningSingletonInstanceWindowHandle();
             if (singletonInstanceWindowHandle == IntPtr.Zero) return;
+            string? connectTarget = CommandLineConnection.ReadTarget(Environment.GetCommandLineArgs());
+            if (connectTarget != null)
+                CommandLineConnection.SendToRunningInstance(singletonInstanceWindowHandle, connectTarget);
             if (NativeMethods.IsIconic(singletonInstanceWindowHandle) != 0)
                 _ = NativeMethods.ShowWindow(singletonInstanceWindowHandle, (int)NativeMethods.SW_RESTORE);
             NativeMethods.SetForegroundWindow(singletonInstanceWindowHandle);

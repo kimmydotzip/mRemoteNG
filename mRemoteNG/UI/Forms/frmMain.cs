@@ -14,6 +14,9 @@ using mRemoteNG.Messages;
 using mRemoteNG.Messages.MessageWriters;
 using mRemoteNG.Themes;
 using mRemoteNG.Tools;
+using mRemoteNG.Tools.Cmdline;
+using mRemoteNG.Tree;
+using mRemoteNG.UI.Controls.ConnectionTree;
 using mRemoteNG.UI.Menu;
 using mRemoteNG.UI.Tabs;
 using mRemoteNG.UI.TaskDialog;
@@ -706,6 +709,14 @@ namespace mRemoteNG.UI.Forms
             // Listen for and handle operating system messages
             try
             {
+                string? connectTarget = CommandLineConnection.ReadCopyData(m.Msg, m.LParam);
+                if (connectTarget != null)
+                {
+                    OpenCommandLineConnection(connectTarget);
+                    m.Result = new IntPtr(1);
+                    return;
+                }
+
                 // ReSharper disable once SwitchStatementMissingSomeCases
                 switch (m.Msg)
                 {
@@ -819,6 +830,20 @@ namespace mRemoteNG.UI.Forms
             }
 
             base.WndProc(ref m);
+        }
+
+        // A /connect switch from another start of mRemoteNG, passed on because only one instance may run
+        private void OpenCommandLineConnection(string target)
+        {
+            CommandLineConnection.PendingTarget = target;
+            // Not while handling the message: the other process waits for the reply
+            BeginInvoke((MethodInvoker)(() =>
+            {
+                ConnectionTree? connectionTree = AppWindows.ExistingTreeForm?.ConnectionTree;
+                // Until the tree has loaded, its post setup actions open the connection instead
+                if (connectionTree?.ConnectionTreeModel == null) return;
+                new CommandLineConnectionOpener(Runtime.ConnectionInitiator, Runtime.MessageCollector).Execute(connectionTree);
+            }));
         }
 
         private static void SimulateClick(Control control)
