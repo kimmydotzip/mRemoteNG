@@ -12,12 +12,15 @@ using mRemoteNG.Connection;
 using mRemoteNG.Container;
 using mRemoteNG.Resources.Language;
 using mRemoteNG.Tree;
+using mRemoteNG.UI.Window;
 
 namespace mRemoteNG.UI.Controls
 {
     /// <summary>
     /// One button per favorite connection (a connection whose Favorite property is set), which connects on a
-    /// single click. Follows the connection tree: favorites added, removed, renamed or given a new icon show up
+    /// single click. A right click opens the connection tree's menu for it, the same menu as right clicking the
+    /// connection in the Connections panel, which has the Connection menu's actions while it is connected.
+    /// Follows the connection tree: favorites added, removed, renamed or given a new icon show up
     /// straight away.
     /// </summary>
     [SupportedOSPlatform("windows")]
@@ -174,7 +177,39 @@ namespace mRemoteNG.UI.Controls
                 Tag = connectionInfo
             };
             button.Click += (_, _) => Runtime.ConnectionInitiator.OpenConnection(connectionInfo);
+            button.MouseUp += (_, e) =>
+            {
+                if (e.Button == MouseButtons.Right)
+                    ShowConnectionMenu(connectionInfo);
+            };
             return button;
+        }
+
+        /// <summary>
+        /// Selects the connection in the connection tree and opens the tree's menu, whose actions all work on the
+        /// tree's selection (rename, delete, duplicate and so on as well as connecting).
+        /// </summary>
+        private static void ShowConnectionMenu(ConnectionInfo connectionInfo)
+        {
+            try
+            {
+                ConnectionTreeWindow treeWindow = AppWindows.TreeForm;
+                treeWindow.JumpToNode(connectionInfo);
+
+                ConnectionTree.ConnectionTree tree = treeWindow.ConnectionTree;
+                if (!ReferenceEquals(tree.SelectedNode, connectionInfo))
+                {
+                    Runtime.MessageCollector.AddMessage(Messages.MessageClass.DebugMsg,
+                        $"Favorites toolbar: {connectionInfo.Name} could not be selected in the connection tree");
+                    return;
+                }
+
+                tree.ContextMenuStrip?.Show(Cursor.Position);
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddExceptionMessage("Favorites toolbar could not open the connection menu", ex, logOnly: true);
+            }
         }
 
         private static Image GetIcon(ConnectionInfo connectionInfo)
