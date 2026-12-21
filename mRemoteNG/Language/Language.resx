@@ -3178,4 +3178,10 @@ Nightly Channel includes Alphas, Betas &amp; Release Candidates.</value>
   <data name="RdpNetworkAutoDetect" xml:space="preserve">
     <value>Detect connection quality automatically</value>
   </data>
+  <data name="CommandLineConnectionNotFound" xml:space="preserve">
+    <value>/connect: no connection named "{0}" was found. Use the connection's name, or its folder path such as Folder/Name.</value>
+  </data>
+  <data name="CommandLineConnectionAmbiguous" xml:space="preserve">
+    <value>/connect: {0} connections match "{1}", so none was opened. Use the folder path, such as Folder/Name, to pick one.</value>
+  </data>
 </root>

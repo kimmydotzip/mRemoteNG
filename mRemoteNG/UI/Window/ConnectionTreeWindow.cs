@@ -166,6 +166,7 @@ namespace mRemoteNG.UI.Window
             // not a reason to skip the previous sessions (#3178)
             if (Properties.OptionsStartupExitPage.Default.OpenConsFromLastSession && !Runtime.NoReconnectToPreviousSessions)
                 actions.Add(new PreviousSessionOpener(Runtime.ConnectionInitiator));
+            actions.Add(new CommandLineConnectionOpener(Runtime.ConnectionInitiator, Runtime.MessageCollector));
 
             ConnectionTree.PostSetupActions = actions;
         }

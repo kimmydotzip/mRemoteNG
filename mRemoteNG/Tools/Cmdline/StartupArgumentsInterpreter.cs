@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
 using mRemoteNG.App;
@@ -33,13 +34,15 @@ namespace mRemoteNG.Tools.Cmdline
 
             try
             {
-                CmdArgumentsInterpreter args = new(cmdlineArgs);
+                List<string> argumentList = cmdlineArgs?.ToList() ?? [];
+                CmdArgumentsInterpreter args = new(argumentList);
 
                 ParseResetPositionArg(args);
                 ParseResetPanelsArg(args);
                 ParseResetToolbarArg(args);
                 ParseNoReconnectArg(args);
                 ParseCustomConnectionPathArg(args);
+                ParseConnectArg(argumentList);
             }
             catch (Exception ex)
             {
@@ -83,6 +86,15 @@ namespace mRemoteNG.Tools.Cmdline
             // Not OptionsAdvancedPage.NoReconnect: that saved option is the "reconnect automatically
             // when disconnected" checkbox, and setting it here kept the sessions closed at every later start
             Runtime.NoReconnectToPreviousSessions = true;
+        }
+
+        private void ParseConnectArg(IEnumerable<string> args)
+        {
+            // Read from the raw arguments: CmdArgumentsInterpreter splits values at : and =, which names may contain
+            string? target = CommandLineConnection.ReadTarget(args);
+            if (target == null) return;
+            _messageCollector.AddMessage(MessageClass.DebugMsg, $"Cmdline arg: opening connection \"{target}\" once the connections are loaded");
+            CommandLineConnection.PendingTarget = target;
         }
 
         private void ParseCustomConnectionPathArg(CmdArgumentsInterpreter args)
