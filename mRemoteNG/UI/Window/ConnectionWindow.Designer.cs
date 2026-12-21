@@ -36,7 +36,7 @@ namespace mRemoteNG.UI.Window
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ConnectionWindow));
-            this.connDock = new WeifenLuo.WinFormsUI.Docking.DockPanel();
+            this.connDock = new mRemoteNG.UI.Window.ConnectionDockPanel();
             this.cmenTab = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.cmenTabReconnect = new System.Windows.Forms.ToolStripMenuItem();
             this.cmenTabDisconnect = new System.Windows.Forms.ToolStripMenuItem();

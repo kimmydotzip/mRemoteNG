@@ -29,6 +29,22 @@ namespace mRemoteNG.Themes
         public DockPaneStripBase CreateDockPaneStrip(DockPane pane) => new DockPaneStripNG(pane);
     }
 
+    [SupportedOSPlatform("windows")]
+    public class MremoteDockPaneFactory : DockPanelExtender.IDockPaneFactory
+    {
+        public DockPane CreateDockPane(IDockContent content, DockState visibleState, bool show) =>
+            new DockPaneNG(content, visibleState, show);
+
+        public DockPane CreateDockPane(IDockContent content, FloatWindow floatWindow, bool show) =>
+            new DockPaneNG(content, floatWindow, show);
+
+        public DockPane CreateDockPane(IDockContent content, DockPane previousPane, DockAlignment alignment, double proportion, bool show) =>
+            new DockPaneNG(content, previousPane, alignment, proportion, show);
+
+        public DockPane CreateDockPane(IDockContent content, Rectangle floatWindowBounds, bool show) =>
+            new DockPaneNG(content, floatWindowBounds, show);
+    }
+
     public class MremoteFloatWindowFactory : DockPanelExtender.IFloatWindowFactory
     {
         public FloatWindow CreateFloatWindow(DockPanel dockPanel, DockPane pane, Rectangle bounds)

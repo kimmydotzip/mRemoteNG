@@ -1,5 +1,4 @@
-﻿using System;
-using System.Runtime.Versioning;
+﻿using System.Runtime.Versioning;
 using System.Windows.Forms;
 using AxMSTSCLib;
 using MSTSCLib;
@@ -32,22 +31,14 @@ namespace mRemoteNG.Connection.Protocol.RDP
 
         protected override void UpdateSessionDisplaySettings(uint width, uint height)
         {
-            try
+            if (RdpClient9 == null)
             {
-                if (RdpClient9 != null)
-                {
-                    RdpClient9.UpdateSessionDisplaySettings(width, height, width, height, Orientation, DesktopScaleFactor, DeviceScaleFactor);
-                }
-                else
-                {
-                    base.UpdateSessionDisplaySettings(width, height);
-                }
-            }
-            catch (Exception)
-            {
-                // target OS does not support newer method, fallback to an older method
                 base.UpdateSessionDisplaySettings(width, height);
+                return;
             }
+
+            // Failures are left to the caller, which retries and reports them instead of losing the resize
+            RdpClient9.UpdateSessionDisplaySettings(width, height, width, height, Orientation, DesktopScaleFactor, DeviceScaleFactor);
         }
 
     }

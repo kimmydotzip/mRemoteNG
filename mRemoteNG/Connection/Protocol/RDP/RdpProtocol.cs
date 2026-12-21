@@ -1250,6 +1250,12 @@ namespace mRemoteNG.Connection.Protocol.RDP
         private void RDPEvent_OnLoginComplete()
         {
             loginComplete = true;
+            OnLoginComplete();
+        }
+
+        /// <summary>Called once the user is logged on to the remote session.</summary>
+        protected virtual void OnLoginComplete()
+        {
         }
 
         private void RDPEvent_OnEnterFullscreenMode()
