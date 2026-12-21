@@ -68,6 +68,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
             // The panel also changes size without the main window doing so: when side panels are hidden or
             // docked, a splitter is dragged, a tab strip appears or a toolbar is shown
             InterfaceControl.SizeChanged += InterfaceControl_SizeChanged;
+            RdpClient8.OnRemoteDesktopSizeChange += RdpClient_OnRemoteDesktopSizeChange;
 
             // https://learn.microsoft.com/en-us/windows/win32/termserv/imsrdpextendedsettings-property
             if (connectionInfo.UseRestrictedAdmin)
@@ -342,6 +343,11 @@ namespace mRemoteNG.Connection.Protocol.RDP
             Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
                 $"Resizing RDP connection to host '{connectionInfo.Hostname}'");
 
+            // The control must fill the panel too, or a session sized to the panel still shows scrollbars.
+            // Resize events from the connection tab don't come for every change of the panel's size.
+            if (!Fullscreen)
+                DoResizeControl();
+
             try
             {
                 // The space the control is shown in: InterfaceControl less its padding (the connection frame),
@@ -354,8 +360,9 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
                     $"Calling UpdateSessionDisplaySettings({size.Width}, {size.Height}) for '{connectionInfo.Hostname}' (available={available}, Control.Size={Control.Size}, InterfaceControl.Size={InterfaceControl.Size})");
 
+                // Retries are only reset by a new resize, so a server that keeps answering with another size
+                // can't keep this going
                 UpdateSessionDisplaySettings((uint)size.Width, (uint)size.Height);
-                _resizeRetries = 0;
 
                 Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
                     $"Successfully resized RDP session for '{connectionInfo.Hostname}' to {size.Width}x{size.Height}");
@@ -376,6 +383,36 @@ namespace mRemoteNG.Connection.Protocol.RDP
                     string.Format(Language.ChangeConnectionResolutionError, connectionInfo.Hostname),
                     ex, MessageClass.WarningMsg, _resizeFailureReported);
                 _resizeFailureReported = true;
+            }
+        }
+
+        /// <summary>
+        /// The server reports the size it gave the session. If that is larger than the space it is shown in, which
+        /// shows scrollbars, the server didn't take the last resize, so it is sent again.
+        /// </summary>
+        private void RdpClient_OnRemoteDesktopSizeChange(int width, int height)
+        {
+            try
+            {
+                if (!loginComplete || Fullscreen || InterfaceControl == null || InterfaceControl.IsDisposed) return;
+
+                Size available = InterfaceControl.DisplayRectangle.Size;
+                Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
+                    $"Remote desktop of '{connectionInfo.Hostname}' is now {width}x{height} (available={available}, Control.Size={Control.Size})");
+
+                if (!SessionFollowsPanelSize(InterfaceControl.Info)) return;
+                Size wanted = GetSessionSize(available);
+                if (width <= wanted.Width && height <= wanted.Height) return;
+                if (_resizeRetries >= MaxResizeRetries) return;
+
+                _resizeRetries++;
+                Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
+                    $"Remote desktop of '{connectionInfo.Hostname}' is larger than the {wanted.Width}x{wanted.Height} asked for, trying again ({_resizeRetries} of {MaxResizeRetries})");
+                ScheduleDebouncedResize(isRetry: true);
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, $"Checking the remote desktop size failed ({ex.Message})");
             }
         }
 
@@ -460,6 +497,15 @@ namespace mRemoteNG.Connection.Protocol.RDP
             SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
             if (InterfaceControl != null)
                 InterfaceControl.SizeChanged -= InterfaceControl_SizeChanged;
+            try
+            {
+                if (Control is { IsDisposed: false })
+                    RdpClient8.OnRemoteDesktopSizeChange -= RdpClient_OnRemoteDesktopSizeChange;
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector?.AddMessage(MessageClass.DebugMsg, $"RdpProtocol8: error unsubscribing OnRemoteDesktopSizeChange ({ex.Message})");
+            }
 
             // Clean up debounce timer
             if (_resizeDebounceTimer != null)

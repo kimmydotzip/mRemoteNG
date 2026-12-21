@@ -19,6 +19,7 @@ using System.Runtime.Versioning;
 using System.Collections.Generic;
 using mRemoteNG.PluginContracts;
 using mRemoteNG.Security;
+using mRemoteNG.UI.Menu;
 using mRemoteNG.UI.TaskDialog;
 
 // ReSharper disable UnusedParameter.Local
@@ -68,12 +69,17 @@ namespace mRemoteNG.UI.Controls
         private ToolStripMenuItem _cMenTreeApplyInheritanceToChildren;
         private ToolStripMenuItem _cMenTreeApplyDefaultInheritance;
         private readonly ConnectionTree.ConnectionTree _connectionTree;
+        // Reconnect, Log off, Fullscreen and the rest of the Connection menu, while the selected connection is open
+        private readonly ConnectionSessionMenuItems _sessionItems;
         private readonly List<ToolStripMenuItem> _pluginImportMenuItems = new List<ToolStripMenuItem>();
 
 
         public ConnectionContextMenu(ConnectionTree.ConnectionTree connectionTree)
         {
             _connectionTree = connectionTree;
+            _sessionItems = new ConnectionSessionMenuItems(
+                () => ConnectionSessionMenuItems.ForConnection(_connectionTree.SelectedNode),
+                includeDisconnect: false, includeExternalTools: false, keepWhenDisconnected: false);
             InitializeComponent();
             ApplyLanguage();
             EnableShortcutKeys();
@@ -143,6 +149,10 @@ namespace mRemoteNG.UI.Controls
                 _cMenTreeConnect,
                 _cMenTreeConnectWithOptions,
                 _cMenTreeDisconnect,
+            });
+            Items.AddRange(_sessionItems.Items);
+            Items.AddRange(new ToolStripItem[]
+            {
                 _cMenTreeSep1,
                 _cMenTreeToolsExternalApps,
                 _cMenTreeSep2,
@@ -485,6 +495,7 @@ namespace mRemoteNG.UI.Controls
             _cMenTreeConnectWithOptionsChoosePanelBeforeConnecting.Text = Language.ChoosePanelBeforeConnecting;
             _cMenTreeConnectWithOptionsViewOnly.Text = Language.ConnectInViewOnlyMode;
             _cMenTreeDisconnect.Text = Language.Disconnect;
+            _sessionItems.ApplyLanguage();
 
             _cMenTreeToolsExternalApps.Text = Language._Tools;
 
@@ -570,6 +581,8 @@ namespace mRemoteNG.UI.Controls
                 {
                     ShowHideMenuItemsForConnectionNode(_connectionTree.SelectedNode);
                 }
+
+                _sessionItems.Update();
 
                 _cMenInheritanceSubMenu.Enabled = _cMenInheritanceSubMenu.DropDownItems
                     .OfType<ToolStripMenuItem>().Any(i => i.Enabled);
