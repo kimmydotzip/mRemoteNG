@@ -32,6 +32,16 @@ namespace mRemoteNG.Connection.Protocol.RDP
         private Size _pendingResizeSize;
         private bool _hasPendingResize = false;
 
+        // A resize the session refused is tried again a few times; the control can refuse one while it is
+        // still busy with the previous resize or with leaving full screen
+        private const int MaxResizeRetries = 3;
+        private int _resizeRetries;
+        private bool _resizeFailureReported;
+
+        // The limits the display control channel puts on a monitor (MS-RDPEDISP 2.2.2.2.1)
+        internal const int MinSessionDimension = 200;
+        internal const int MaxSessionDimension = 8192;
+
         public RdpProtocol8()
         {
             // Initialize debounce timer (300ms delay).
@@ -55,6 +65,9 @@ namespace mRemoteNG.Connection.Protocol.RDP
             // are not rooted and do not accumulate memory leaks or spurious callbacks.
             _frmMain.ResizeEnd += ResizeEnd;
             SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
+            // The panel also changes size without the main window doing so: when side panels are hidden or
+            // docked, a splitter is dragged, a tab strip appears or a toolbar is shown
+            InterfaceControl.SizeChanged += InterfaceControl_SizeChanged;
 
             // https://learn.microsoft.com/en-us/windows/win32/termserv/imsrdpextendedsettings-property
             if (connectionInfo.UseRestrictedAdmin)
@@ -115,7 +128,8 @@ namespace mRemoteNG.Connection.Protocol.RDP
             protected set
             {
                 base.Fullscreen = value;
-                DoResizeClient();
+                // Not straight away: this runs while the control is still entering or leaving full screen
+                ScheduleDebouncedResize();
             }
         }
 
@@ -140,7 +154,8 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
                     $"Resize() - Window state changed from {LastWindowState} to {_frmMain.WindowState}, calling DoResizeClient()");
                 LastWindowState = _frmMain.WindowState;
-                DoResizeClient();
+                // Once the panels have been laid out at the new window size
+                ScheduleDebouncedResize();
             }
             else
             {
@@ -176,9 +191,40 @@ namespace mRemoteNG.Connection.Protocol.RDP
             ScheduleDebouncedResize();
         }
 
-        private void ScheduleDebouncedResize()
+        private void InterfaceControl_SizeChanged(object sender, EventArgs e)
+        {
+            if (Fullscreen || InterfaceControl.Size == Size.Empty) return;
+            if (_frmMain?.WindowState == FormWindowState.Minimized) return;
+            if (!SessionFollowsPanelSize(InterfaceControl.Info)) return;
+
+            ScheduleDebouncedResize();
+        }
+
+        protected override void OnLoginComplete()
+        {
+            base.OnLoginComplete();
+            if (Fullscreen || InterfaceControl == null || InterfaceControl.IsDisposed) return;
+            if (!SessionFollowsPanelSize(InterfaceControl.Info)) return;
+
+            // Resizes while connecting are skipped, and the size asked for at connect may be one the display
+            // control channel can't keep (an odd width), so bring the session in line with the panel now
+            try
+            {
+                Size wanted = GetSessionSize(InterfaceControl.DisplayRectangle.Size);
+                if (wanted.Width == RdpClient8.DesktopWidth && wanted.Height == RdpClient8.DesktopHeight) return;
+            }
+            catch (Exception ex)
+            {
+                Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, $"Reading the session size failed ({ex.Message})");
+            }
+
+            ScheduleDebouncedResize();
+        }
+
+        private void ScheduleDebouncedResize(bool isRetry = false)
         {
             if (InterfaceControl == null) return;
+            if (!isRetry) _resizeRetries = 0;
 
             // Store the pending size
             _pendingResizeSize = InterfaceControl.Size;
@@ -254,7 +300,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
 
             if (InterfaceControl.InvokeRequired)
             {
-                InterfaceControl.BeginInvoke(new Action(ScheduleDebouncedResize));
+                InterfaceControl.BeginInvoke(new Action(() => ScheduleDebouncedResize()));
             }
             else
             {
@@ -298,26 +344,51 @@ namespace mRemoteNG.Connection.Protocol.RDP
 
             try
             {
-                // Use InterfaceControl.Size instead of Control.Size because Control may be docked
-                // and not reflect the actual available space
-                Size size = Fullscreen
+                // The space the control is shown in: InterfaceControl less its padding (the connection frame),
+                // not Control.Size, which may be docked and not reflect the actual available space
+                Size available = Fullscreen
                     ? Screen.FromControl(Control).Bounds.Size
-                    : InterfaceControl.Size;
+                    : InterfaceControl.DisplayRectangle.Size;
+                Size size = GetSessionSize(available);
 
                 Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
-                    $"Calling UpdateSessionDisplaySettings({size.Width}, {size.Height}) for '{connectionInfo.Hostname}' (Control.Size={Control.Size}, InterfaceControl.Size={InterfaceControl.Size})");
+                    $"Calling UpdateSessionDisplaySettings({size.Width}, {size.Height}) for '{connectionInfo.Hostname}' (available={available}, Control.Size={Control.Size}, InterfaceControl.Size={InterfaceControl.Size})");
 
                 UpdateSessionDisplaySettings((uint)size.Width, (uint)size.Height);
+                _resizeRetries = 0;
 
                 Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
                     $"Successfully resized RDP session for '{connectionInfo.Hostname}' to {size.Width}x{size.Height}");
             }
             catch (Exception ex)
             {
+                if (_resizeRetries < MaxResizeRetries)
+                {
+                    _resizeRetries++;
+                    Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
+                        $"Resizing '{connectionInfo.Hostname}' failed ({ex.Message}), trying again ({_resizeRetries} of {MaxResizeRetries})");
+                    ScheduleDebouncedResize(isRetry: true);
+                    return;
+                }
+
+                // Once per session: a server that can't resize would otherwise warn on every resize
                 Runtime.MessageCollector.AddExceptionMessage(
                     string.Format(Language.ChangeConnectionResolutionError, connectionInfo.Hostname),
-                    ex, MessageClass.WarningMsg, false);
+                    ex, MessageClass.WarningMsg, _resizeFailureReported);
+                _resizeFailureReported = true;
             }
+        }
+
+        /// <summary>
+        /// The session size for the space the session is shown in. The display control channel only accepts
+        /// widths and heights from 200 to 8192 pixels, and only even widths (MS-RDPEDISP 2.2.2.2.1), so an odd
+        /// width loses a pixel rather than the whole resize, and the session never ends up larger than the panel.
+        /// </summary>
+        internal static Size GetSessionSize(Size available)
+        {
+            int width = Math.Clamp(available.Width, MinSessionDimension, MaxSessionDimension) & ~1;
+            int height = Math.Clamp(available.Height, MinSessionDimension, MaxSessionDimension);
+            return new Size(width, height);
         }
 
         private bool DoResizeControl()
@@ -343,9 +414,12 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 Control.Dock = DockStyle.None;
             }
 
-            Control.Location = InterfaceControl.Location;
+            // The control fills InterfaceControl inside its padding (the connection frame); InterfaceControl.Location
+            // is where InterfaceControl sits in its own parent, not a position inside it
+            Rectangle area = InterfaceControl.DisplayRectangle;
+            Control.Location = area.Location;
 
-            if (Control.Size == InterfaceControl.Size || InterfaceControl.Size == Size.Empty)
+            if (Control.Size == area.Size || area.Size == Size.Empty)
             {
                 // Restore docking if we changed it
                 if (wasDocked)
@@ -358,7 +432,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 return false;
             }
 
-            Control.Size = InterfaceControl.Size;
+            Control.Size = area.Size;
 
             // Restore docking
             if (wasDocked)
@@ -384,6 +458,8 @@ namespace mRemoteNG.Connection.Protocol.RDP
             // Unsubscribe from external/static events to prevent memory leaks
             _frmMain.ResizeEnd -= ResizeEnd;
             SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+            if (InterfaceControl != null)
+                InterfaceControl.SizeChanged -= InterfaceControl_SizeChanged;
 
             // Clean up debounce timer
             if (_resizeDebounceTimer != null)
