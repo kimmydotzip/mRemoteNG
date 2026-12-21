@@ -166,6 +166,7 @@ namespace mRemoteNG.Themes
         private void setCustomExtenders()
         {
             _theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+            _theme.Extender.DockPaneFactory = new MremoteDockPaneFactory();
             _theme.Extender.FloatWindowFactory = new MremoteFloatWindowFactory();
         }
     }

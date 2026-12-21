@@ -367,6 +367,82 @@ namespace mRemoteNGTests.UI.Tabs
         });
 
         [Test]
+        public void DockPaneNG_HiddenStrip_GivesTheContentTheWholePane() => RunWithMessagePump(() =>
+        {
+            bool originalSetting = mRemoteNG.Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs;
+            try
+            {
+                mRemoteNG.Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs = false;
+                using var hostForm = new Form
+                {
+                    Width = 800,
+                    Height = 600,
+                    ShowInTaskbar = false,
+                    StartPosition = FormStartPosition.Manual,
+                    Location = new Point(-10000, -10000)
+                };
+
+                var dockPanel = new DockPanel
+                {
+                    Dock = DockStyle.Fill,
+                    DocumentStyle = DocumentStyle.DockingWindow,
+                    Theme = new VS2015LightTheme()
+                };
+                dockPanel.Theme.Extender.DockPaneStripFactory = new MremoteDockPaneStripFactory();
+                dockPanel.Theme.Extender.DockPaneFactory = new MremoteDockPaneFactory();
+
+                hostForm.Controls.Add(dockPanel);
+                hostForm.Show();
+
+                var first = new ConnectionTab { Text = "Doc1", TabText = "Doc1", DockAreas = DockAreas.Document | DockAreas.Float };
+                first.Show(dockPanel, DockState.Document);
+                Application.DoEvents();
+
+                DockPane pane = first.Pane;
+                Assert.That(pane, Is.InstanceOf<DockPaneNG>());
+                Assert.That(first.Bounds, Is.EqualTo(pane.ClientRectangle), "With no tab strip there is no outline around the content");
+
+                var second = new ConnectionTab { Text = "Doc2", TabText = "Doc2", DockAreas = DockAreas.Document | DockAreas.Float };
+                second.Show(dockPanel, DockState.Document);
+                Application.DoEvents();
+
+                Assert.That(second.Bounds.Width, Is.EqualTo(pane.ClientRectangle.Width - 2), "With the tab strip shown the theme's outline stays");
+            }
+            finally
+            {
+                mRemoteNG.Properties.OptionsTabsPanelsPage.Default.AlwaysShowConnectionTabs = originalSetting;
+            }
+        });
+
+        [Test]
+        public void ConnectionDockPanel_HasNoDockPaddingAndLeavesTheThemeAlone() => RunWithMessagePump(() =>
+        {
+            using var hostForm = new Form
+            {
+                Width = 800,
+                Height = 600,
+                ShowInTaskbar = false,
+                StartPosition = FormStartPosition.Manual,
+                Location = new Point(-10000, -10000)
+            };
+
+            var theme = new VS2015LightTheme();
+            theme.Measures.DockPadding = 2;
+            var outer = new DockPanel { Dock = DockStyle.Left, Width = 300, Theme = theme };
+            var inner = new ConnectionDockPanel { Dock = DockStyle.Fill, DocumentStyle = DocumentStyle.DockingWindow, Theme = theme };
+            hostForm.Controls.Add(inner);
+            hostForm.Controls.Add(outer);
+            hostForm.Show();
+            inner.PerformLayout();
+            outer.PerformLayout();
+            Application.DoEvents();
+
+            Assert.That(inner.Padding, Is.EqualTo(new Padding(0)));
+            Assert.That(outer.Padding, Is.EqualTo(new Padding(2)), "The main window's dock panel keeps the theme's padding");
+            Assert.That(theme.Measures.DockPadding, Is.EqualTo(2));
+        });
+
+        [Test]
         public void RestoreFromBottomAutoHide_PutsAMinimizedTabBackAmongTheDocuments() => RunWithMessagePump(() =>
         {
             using var hostForm = new Form
