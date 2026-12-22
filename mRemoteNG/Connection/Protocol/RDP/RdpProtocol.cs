@@ -232,7 +232,10 @@ namespace mRemoteNG.Connection.Protocol.RDP
                     Thread.Sleep(50);
                     Application.DoEvents();
                 }
-                Control.Anchor = AnchorStyles.None;
+                // Follow the panel, also when the session starts in full screen. Without an anchor, WinForms centers the
+                // control at its old size when the panel changes and undoes any size it is given afterwards.
+                // This replaces Dock.Fill, which doesn't resize the ActiveX control's own window reliably.
+                Control.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 
                 _rdpClient = (MsRdpClient6NotSafeForScripting)((AxHost)Control).GetOcx();
                 
@@ -920,6 +923,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
                             // The control keeps this fixed size; AutoScroll on the
                             // parent panel provides scrollbars when the panel shrinks
                             // below the session resolution.
+                            Control.Anchor = AnchorStyles.None;
                             InterfaceControl.AutoScroll = true;
                             InterfaceControl.AutoScrollMinSize = fitRect.Size;
                         }
