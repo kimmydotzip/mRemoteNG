@@ -13,8 +13,9 @@ public class IntegratedProgramTests
 {
     private readonly ExternalTool _extTool = new()
     {
-        DisplayName = "notepad",
-        FileName = @"%windir%\system32\notepad.exe",
+        // Not Notepad: on Windows 11 notepad.exe hands over to the Store app and exits, so the test can't close it
+        DisplayName = "charmap",
+        FileName = @"%windir%\system32\charmap.exe",
         Arguments = "",
         TryIntegrate = true
     };
@@ -25,7 +26,7 @@ public class IntegratedProgramTests
     {
         SetExternalToolList(_extTool);
         var sut = new IntegratedProgram();
-        sut.InterfaceControl = BuildInterfaceControl("notepad", sut);
+        sut.InterfaceControl = BuildInterfaceControl("charmap", sut);
         sut.Initialize();
         var appStarted = sut.Connect();
         sut.Disconnect();
