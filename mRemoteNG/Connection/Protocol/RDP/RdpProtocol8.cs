@@ -38,10 +38,6 @@ namespace mRemoteNG.Connection.Protocol.RDP
         private int _resizeRetries;
         private bool _resizeFailureReported;
 
-        // Clears leftover scrollbars if the server's answer to a resize isn't reported (see ClearLeftoverScrollbars)
-        private const int ScrollbarFallbackDelay = 1500;
-        private System.Windows.Forms.Timer _scrollbarFallbackTimer;
-
         // The limits the display control channel puts on a monitor (MS-RDPEDISP 2.2.2.2.1)
         internal const int MinSessionDimension = 200;
         internal const int MaxSessionDimension = 8192;
@@ -367,7 +363,6 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 // Retries are only reset by a new resize, so a server that keeps answering with another size
                 // can't keep this going
                 UpdateSessionDisplaySettings((uint)size.Width, (uint)size.Height);
-                StartScrollbarFallbackTimer();
 
                 Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
                     $"Successfully resized RDP session for '{connectionInfo.Hostname}' to {size.Width}x{size.Height}");
@@ -407,14 +402,7 @@ namespace mRemoteNG.Connection.Protocol.RDP
 
                 if (!SessionFollowsPanelSize(InterfaceControl.Info)) return;
                 Size wanted = GetSessionSize(available);
-                if (width <= wanted.Width && height <= wanted.Height)
-                {
-                    // Once the control has finished handling its own event
-                    _scrollbarFallbackTimer?.Stop();
-                    InterfaceControl.BeginInvoke(new Action(ClearLeftoverScrollbars));
-                    return;
-                }
-
+                if (width <= wanted.Width && height <= wanted.Height) return;
                 if (_resizeRetries >= MaxResizeRetries) return;
 
                 _resizeRetries++;
@@ -427,57 +415,6 @@ namespace mRemoteNG.Connection.Protocol.RDP
                 Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg, $"Checking the remote desktop size failed ({ex.Message})");
             }
         }
-
-        private void StartScrollbarFallbackTimer()
-        {
-            if (_scrollbarFallbackTimer == null)
-            {
-                _scrollbarFallbackTimer = new System.Windows.Forms.Timer { Interval = ScrollbarFallbackDelay };
-                _scrollbarFallbackTimer.Tick += (_, _) =>
-                {
-                    _scrollbarFallbackTimer?.Stop();
-                    ClearLeftoverScrollbars();
-                };
-            }
-
-            _scrollbarFallbackTimer.Stop();
-            _scrollbarFallbackTimer.Start();
-        }
-
-        /// <summary>
-        /// When the panel shrinks, the control shows scrollbars until the session has shrunk too. The session then
-        /// fits the control exactly, but not the part of it the scrollbars leave free, so each scrollbar keeps the
-        /// other one there. Making the control larger by a scrollbar for a moment lets it drop both; the part that
-        /// sticks out is clipped by the panel.
-        /// </summary>
-        private void ClearLeftoverScrollbars()
-        {
-            try
-            {
-                if (Control == null || Control.IsDisposed || InterfaceControl == null || InterfaceControl.IsDisposed) return;
-                if (!loginComplete || Fullscreen || !SessionFollowsPanelSize(InterfaceControl.Info)) return;
-                if (_frmMain.WindowState == FormWindowState.Minimized) return;
-
-                Size area = InterfaceControl.DisplayRectangle.Size;
-                if (area.Width <= 0 || area.Height <= 0) return;
-
-                DockStyle dock = Control.Dock;
-                Control.Dock = DockStyle.None;
-                Control.Size = GetSizeWithRoomForScrollbars(area);
-                Control.Size = area;
-                Control.Dock = dock;
-
-                Runtime.MessageCollector.AddMessage(MessageClass.DebugMsg,
-                    $"Cleared leftover scrollbars of '{connectionInfo.Hostname}' (Control.Size={Control.Size})");
-            }
-            catch (Exception ex)
-            {
-                Runtime.MessageCollector?.AddMessage(MessageClass.DebugMsg, $"Clearing leftover scrollbars failed ({ex.Message})");
-            }
-        }
-
-        internal static Size GetSizeWithRoomForScrollbars(Size area) =>
-            new(area.Width + SystemInformation.VerticalScrollBarWidth, area.Height + SystemInformation.HorizontalScrollBarHeight);
 
         /// <summary>
         /// The session size for the space the session is shown in. The display control channel only accepts
@@ -569,9 +506,6 @@ namespace mRemoteNG.Connection.Protocol.RDP
             {
                 Runtime.MessageCollector?.AddMessage(MessageClass.DebugMsg, $"RdpProtocol8: error unsubscribing OnRemoteDesktopSizeChange ({ex.Message})");
             }
-
-            _scrollbarFallbackTimer?.Dispose();
-            _scrollbarFallbackTimer = null;
 
             // Clean up debounce timer
             if (_resizeDebounceTimer != null)

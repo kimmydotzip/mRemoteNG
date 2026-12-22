@@ -1,5 +1,4 @@
 ﻿using System.Drawing;
-using System.Windows.Forms;
 using mRemoteNG.Connection.Protocol.RDP;
 using NUnit.Framework;
 
@@ -27,17 +26,6 @@ namespace mRemoteNGTests.Connection.Protocol
         public void GetSessionSize_OutsideTheChannelLimits_IsClamped(int width, int height, int expectedWidth, int expectedHeight)
         {
             Assert.That(RdpProtocol8.GetSessionSize(new Size(width, height)), Is.EqualTo(new Size(expectedWidth, expectedHeight)));
-        }
-
-        [Test]
-        public void GetSizeWithRoomForScrollbars_FitsTheSessionNextToBothScrollbars()
-        {
-            Size panel = new(3429, 1332);
-            Size session = RdpProtocol8.GetSessionSize(panel);
-            Size enlarged = RdpProtocol8.GetSizeWithRoomForScrollbars(panel);
-
-            Assert.That(enlarged.Width - SystemInformation.VerticalScrollBarWidth, Is.GreaterThanOrEqualTo(session.Width));
-            Assert.That(enlarged.Height - SystemInformation.HorizontalScrollBarHeight, Is.GreaterThanOrEqualTo(session.Height));
         }
 
         [TestCase(201)]
